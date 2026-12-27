@@ -403,12 +403,41 @@ body {
 }
 
 .item-banner {
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 122px;
+  min-height: 175px;
   position: relative;
+  overflow: hidden;
+}
+
+.item-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.35s ease;
+}
+
+.item-card:hover .item-photo {
+  transform: scale(1.06);
+}
+
+.item-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(9, 11, 22, 0.25) 0%, rgba(9, 11, 22, 0.85) 100%);
+  z-index: 1;
+}
+
+.item-badges,
+.item-banner h3 {
+  position: relative;
+  z-index: 2;
 }
 
 .item-badges {
@@ -419,7 +448,8 @@ body {
 }
 
 .cat-badge {
-  background: rgba(9, 11, 22, 0.65);
+  background: rgba(9, 11, 22, 0.72);
+  backdrop-filter: blur(6px);
   color: #fff;
   font-size: 0.74rem;
   font-weight: 700;
@@ -437,7 +467,7 @@ body {
 }
 
 .status-live {
-  background: rgba(16, 185, 129, 0.9);
+  background: rgba(16, 185, 129, 0.92);
   color: #052e16;
 }
 
@@ -451,6 +481,7 @@ body {
   font-size: 1.25rem;
   color: #fff;
   margin-top: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
 .item-body {

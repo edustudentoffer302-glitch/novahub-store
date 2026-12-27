@@ -71,6 +71,7 @@ const CATALOG = [
   // Apps & AI
   {
     id: "capcut-pro",
+    image: "images/capcut.jpg",
     page: "apps",
     category: "Apps & AI",
     title: "CapCut Pro",
@@ -84,6 +85,7 @@ const CATALOG = [
   },
   {
     id: "chatgpt-plus",
+    image: "images/chatgpt.jpg",
     page: "apps",
     category: "AI Plans",
     title: "ChatGPT Plus Plan",
@@ -97,6 +99,7 @@ const CATALOG = [
   },
   {
     id: "chatgpt-team",
+    image: "images/chatgpt.jpg",
     page: "apps",
     category: "AI Plans",
     title: "ChatGPT Pro / Team",
@@ -112,6 +115,7 @@ const CATALOG = [
   // Courses (Separate Page)
   {
     id: "course-web",
+    image: "images/courses.jpg",
     page: "courses",
     category: "Courses",
     title: "Full-Stack Web Development",
@@ -125,6 +129,7 @@ const CATALOG = [
   },
   {
     id: "course-design",
+    image: "images/courses.jpg",
     page: "courses",
     category: "Courses",
     title: "UI/UX & App Design in Figma",
@@ -138,6 +143,7 @@ const CATALOG = [
   },
   {
     id: "course-freelance",
+    image: "images/courses.jpg",
     page: "courses",
     category: "Courses",
     title: "Freelancing & Client Mastery",
@@ -153,6 +159,7 @@ const CATALOG = [
   // Game Boosters
   {
     id: "turbo-fps-pro",
+    image: "images/booster.svg",
     page: "boosters",
     category: "Game Booster",
     title: "Turbo FPS Pro",
@@ -166,6 +173,7 @@ const CATALOG = [
   },
   {
     id: "ping-master-ultra",
+    image: "images/booster.svg",
     page: "boosters",
     category: "Game Booster",
     title: "Ping Master Ultra",
@@ -179,6 +187,7 @@ const CATALOG = [
   },
   {
     id: "gfx-extreme",
+    image: "images/booster.svg",
     page: "boosters",
     category: "Game Booster",
     title: "GFX Extreme 120FPS",
@@ -194,6 +203,7 @@ const CATALOG = [
   // Premium VPNs
   {
     id: "nord-vpn-10m",
+    image: "images/vpn.jpg",
     page: "vpns",
     category: "Premium VPN",
     title: "NordVPN (10 Months)",
@@ -207,6 +217,7 @@ const CATALOG = [
   },
   {
     id: "express-vpn",
+    image: "images/vpn.jpg",
     page: "vpns",
     category: "Premium VPN",
     title: "ExpressVPN Premium",
@@ -220,6 +231,7 @@ const CATALOG = [
   },
   {
     id: "surfshark-vpn",
+    image: "images/vpn.jpg",
     page: "vpns",
     category: "Premium VPN",
     title: "Surfshark Unlimited",
@@ -235,6 +247,7 @@ const CATALOG = [
   // Free Fire Mods
   {
     id: "pato-team-1d",
+    image: "images/freefire.svg",
     page: "mods",
     category: "Free Fire Mod",
     title: "Pato Team (One Day)",
@@ -248,6 +261,7 @@ const CATALOG = [
   },
   {
     id: "p2077king-1d",
+    image: "images/freefire.svg",
     page: "mods",
     category: "Free Fire Mod",
     title: "P2077king Premium (One Day)",
@@ -261,6 +275,7 @@ const CATALOG = [
   },
   {
     id: "viperx-mod",
+    image: "images/freefire.svg",
     page: "mods",
     category: "Free Fire Mod",
     title: "ViperX Panel Pro",
@@ -346,6 +361,7 @@ function renderCatalog() {
       return `
         <article class="item-card">
           <div class="item-banner" style="background: ${item.gradient};">
+            <img class="item-photo" src="${item.image}" alt="${item.title}" loading="lazy" />
             <div class="item-badges">
               <span class="cat-badge">${item.category}</span>
               <span class="status-badge ${isSoon ? "status-soon" : "status-live"}">
