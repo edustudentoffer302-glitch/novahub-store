@@ -71,7 +71,7 @@ const CATALOG = [
   // Apps & AI
   {
     id: "capcut-pro",
-    image: "images/capcut.jpg",
+    image: "images/capcut.png",
     page: "apps",
     category: "Apps & AI",
     title: "CapCut Pro",
@@ -85,7 +85,7 @@ const CATALOG = [
   },
   {
     id: "chatgpt-plus",
-    image: "images/chatgpt.jpg",
+    image: "images/chatgpt.png",
     page: "apps",
     category: "AI Plans",
     title: "ChatGPT Plus Plan",
@@ -99,7 +99,7 @@ const CATALOG = [
   },
   {
     id: "chatgpt-team",
-    image: "images/chatgpt.jpg",
+    image: "images/chatgpt.png",
     page: "apps",
     category: "AI Plans",
     title: "ChatGPT Pro / Team",
@@ -159,7 +159,7 @@ const CATALOG = [
   // Game Boosters
   {
     id: "turbo-fps-pro",
-    image: "images/booster.svg",
+    image: "images/booster.png",
     page: "boosters",
     category: "Game Booster",
     title: "Turbo FPS Pro",
@@ -173,7 +173,7 @@ const CATALOG = [
   },
   {
     id: "ping-master-ultra",
-    image: "images/booster.svg",
+    image: "images/booster.png",
     page: "boosters",
     category: "Game Booster",
     title: "Ping Master Ultra",
@@ -187,7 +187,7 @@ const CATALOG = [
   },
   {
     id: "gfx-extreme",
-    image: "images/booster.svg",
+    image: "images/booster.png",
     page: "boosters",
     category: "Game Booster",
     title: "GFX Extreme 120FPS",
@@ -203,7 +203,7 @@ const CATALOG = [
   // Premium VPNs
   {
     id: "nord-vpn-10m",
-    image: "images/vpn.jpg",
+    image: "images/nordvpn.png",
     page: "vpns",
     category: "Premium VPN",
     title: "NordVPN (10 Months)",
@@ -217,7 +217,7 @@ const CATALOG = [
   },
   {
     id: "express-vpn",
-    image: "images/vpn.jpg",
+    image: "images/expressvpn.png",
     page: "vpns",
     category: "Premium VPN",
     title: "ExpressVPN Premium",
@@ -231,7 +231,7 @@ const CATALOG = [
   },
   {
     id: "surfshark-vpn",
-    image: "images/vpn.jpg",
+    image: "images/nordvpn.png",
     page: "vpns",
     category: "Premium VPN",
     title: "Surfshark Unlimited",
@@ -247,7 +247,7 @@ const CATALOG = [
   // Free Fire Mods
   {
     id: "pato-team-1d",
-    image: "images/freefire.svg",
+    image: "images/freefire.png",
     page: "mods",
     category: "Free Fire Mod",
     title: "Pato Team (One Day)",
@@ -261,7 +261,7 @@ const CATALOG = [
   },
   {
     id: "p2077king-1d",
-    image: "images/freefire.svg",
+    image: "images/freefire.png",
     page: "mods",
     category: "Free Fire Mod",
     title: "P2077king Premium (One Day)",
@@ -275,7 +275,7 @@ const CATALOG = [
   },
   {
     id: "viperx-mod",
-    image: "images/freefire.svg",
+    image: "images/freefire.png",
     page: "mods",
     category: "Free Fire Mod",
     title: "ViperX Panel Pro",
