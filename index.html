@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaHub — Apps, Courses, VPNs &amp; Gaming Store</title>
-  <meta name="description" content="Your all-in-one digital marketplace for premium apps, online courses, game boosters, VPNs, and gaming tools." />
+  <title>NovaHub — Apps, Courses, VPNs, Premium Plans &amp; Gaming Store</title>
+  <meta name="description" content="Your all-in-one digital marketplace for premium apps, online courses, game boosters, VPNs, premium keys, and gaming tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Cloudflare Turnstile SDK -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -32,16 +34,32 @@
         <button type="button" class="nav-tab" data-page="boosters">Game Boosters</button>
         <button type="button" class="nav-tab" data-page="vpns">VPNs</button>
         <button type="button" class="nav-tab" data-page="mods">FF Mods</button>
+        <button type="button" class="nav-tab nav-tab-vip" data-page="plans">Premium Plans</button>
       </nav>
 
       <div class="nav-actions">
+        <!-- Sign In / Profile Button -->
+        <button type="button" class="auth-btn" id="open-auth-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Sign In</span>
+        </button>
+
+        <button type="button" class="profile-btn hidden" id="open-profile-btn" aria-label="Open Profile">
+          <span class="profile-avatar" id="nav-avatar">U</span>
+          <span class="profile-label" id="nav-user-label">Profile</span>
+          <span class="vip-mini-badge hidden" id="nav-vip-badge">VIP</span>
+        </button>
+
         <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Open Cart">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
-          <span>Cart</span>
+          <span class="cart-text">Cart</span>
           <span class="cart-badge" id="cart-count">0</span>
         </button>
 
@@ -58,10 +76,10 @@
       <div class="hero-left">
         <span class="hero-tag">All-in-One Digital Hub</span>
         <h1>Apps, Courses, VPNs &amp; Gaming Tools in One Place</h1>
-        <p>Instant downloads, affordable monthly plans in USD, and dedicated courses — wrapped in a fast, colorful experience.</p>
+        <p>Instant downloads, affordable monthly plans in USD, Cloudflare-protected login, and Premium Keys — all in one fast, colorful store.</p>
         <div class="hero-buttons">
-          <button type="button" class="btn btn-glow" onclick="switchPage('courses')">Explore Courses</button>
-          <button type="button" class="btn btn-glass" onclick="switchPage('apps')">Browse Apps &amp; Tools</button>
+          <button type="button" class="btn btn-glow" onclick="switchPage('plans')">View Premium Plans</button>
+          <button type="button" class="btn btn-glass" onclick="switchPage('courses')">Explore Courses</button>
         </div>
       </div>
 
@@ -71,27 +89,27 @@
           <span>Starting Price</span>
         </div>
         <div class="stat-box">
-          <strong>Instant</strong>
-          <span>App Downloads</span>
+          <strong>Cloudflare</strong>
+          <span>Verified Login</span>
         </div>
         <div class="stat-box">
-          <strong>24/7</strong>
-          <span>Fast Delivery</span>
+          <strong>PayPal / Card</strong>
+          <span>USD Checkout</span>
         </div>
         <div class="stat-box">
-          <strong>100%</strong>
-          <span>USD Pricing</span>
+          <strong>VIP Keys</strong>
+          <span>Instant Unlock</span>
         </div>
       </div>
     </section>
 
     <!-- Search & Quick Filter Bar -->
-    <section class="controls-bar">
+    <section class="controls-bar" id="controls-bar">
       <div class="page-heading">
         <h2 id="page-title">All Featured Items</h2>
         <p id="page-subtitle">Browse apps, courses, game boosters, VPNs, and mods</p>
       </div>
-      <div class="search-wrap">
+      <div class="search-wrap" id="search-wrap">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -101,9 +119,27 @@
     </section>
 
     <!-- Dynamic Catalog Grid -->
-    <section class="catalog-grid" id="catalog-grid">
-      <!-- Rendered by script.js -->
+    <section class="catalog-grid" id="catalog-grid"></section>
+
+    <!-- Premium Plans & Key Redemption Page -->
+    <section class="plans-view hidden" id="plans-view">
+      <div class="key-redeem-banner">
+        <div class="key-banner-text">
+          <span class="hero-tag">Premium Key System</span>
+          <h3>Have a Premium Key? Redeem Now</h3>
+          <p>Enter your NovaHub VIP key to instantly unlock Premium access, unlimited downloads, and track usage in your Profile.</p>
+        </div>
+        <form id="redeem-key-form" class="key-redeem-form">
+          <input type="text" id="redeem-key-input" placeholder="e.g. NOVA-VIP-2026-8842" required />
+          <button type="submit" class="btn btn-glow">Activate Key</button>
+        </form>
+      </div>
+
+      <div class="plans-grid" id="plans-grid"></div>
     </section>
+
+    <!-- User Profile, Usage & Download History Page -->
+    <section class="profile-view hidden" id="profile-view"></section>
   </main>
 
   <!-- Footer -->
@@ -113,7 +149,7 @@
         <span class="brand-orb">N</span>
         <span class="brand-text">NovaHub</span>
       </div>
-      <p class="footer-note">All prices are listed in USD ($). Connect your real payment gateway in <code>script.js</code>.</p>
+      <p class="footer-note">All prices in USD ($). Protected by Cloudflare Turnstile. Configure PayPal &amp; Stripe in <code>script.js</code>.</p>
     </div>
   </footer>
 
@@ -125,7 +161,60 @@
     </div>
   </div>
 
-  <!-- Slide-Over Cart & Real Payment Checkout Drawer -->
+  <!-- Sign In / Sign Up Modal (Email + US Phone + Cloudflare Turnstile) -->
+  <div class="modal-backdrop" id="auth-modal" aria-hidden="true">
+    <div class="modal-card auth-modal-card" role="dialog" aria-modal="true">
+      <button type="button" class="close-btn" id="close-auth-btn" aria-label="Close">&times;</button>
+
+      <div class="auth-header">
+        <span class="hero-tag">Secure Account</span>
+        <h2>Sign In to NovaHub</h2>
+        <p>Access your Profile, Premium Keys, and Download History.</p>
+      </div>
+
+      <div class="auth-method-tabs" id="auth-method-tabs">
+        <button type="button" class="auth-method-tab active" data-auth="email">Email Login</button>
+        <button type="button" class="auth-method-tab" data-auth="phone">US Phone (+1)</button>
+      </div>
+
+      <form id="auth-form" class="auth-form">
+        <!-- Email Fields -->
+        <div id="email-auth-fields" class="auth-fields">
+          <label class="field-label" for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" />
+          <label class="field-label" for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="Enter password (min 4 chars)" />
+        </div>
+
+        <!-- US Phone Fields -->
+        <div id="phone-auth-fields" class="auth-fields hidden">
+          <label class="field-label" for="auth-us-phone">US Phone Number (+1)</label>
+          <div class="phone-input-row">
+            <span class="phone-prefix">+1</span>
+            <input type="tel" id="auth-us-phone" placeholder="(555) 234-5678" maxlength="14" />
+          </div>
+          <div class="otp-row">
+            <input type="text" id="auth-otp" placeholder="6-digit OTP code" maxlength="6" />
+            <button type="button" class="btn btn-glass btn-sm" id="send-otp-btn">Send OTP</button>
+          </div>
+          <small class="field-hint" id="otp-hint">Click "Send OTP" to receive a verification code.</small>
+        </div>
+
+        <!-- Cloudflare Turnstile Widget -->
+        <div class="cf-verify-box">
+          <div class="cf-header-row">
+            <span>Cloudflare Security Check</span>
+            <span class="cf-status" id="cf-status">Waiting...</span>
+          </div>
+          <div id="cf-turnstile-container"></div>
+        </div>
+
+        <button type="submit" class="btn btn-glow btn-full">Verify &amp; Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Real PayPal / Card Payment Checkout Drawer -->
   <div class="drawer-backdrop" id="cart-backdrop" aria-hidden="true">
     <aside class="cart-drawer" role="dialog" aria-modal="true">
       <div class="cart-header">
@@ -143,21 +232,24 @@
 
         <form id="payment-form" class="payment-form">
           <label class="field-label">Select Payment Method</label>
-          <div class="payment-methods" id="payment-methods">
-            <button type="button" class="pay-method active" data-method="JazzCash / Easypaisa">JazzCash / Easypaisa</button>
-            <button type="button" class="pay-method" data-method="Binance Pay / USDT">Binance / USDT</button>
-            <button type="button" class="pay-method" data-method="Card / Stripe">Card / Stripe</button>
+          <div class="payment-methods payment-methods-4" id="payment-methods">
+            <button type="button" class="pay-method active" data-method="PayPal">PayPal</button>
+            <button type="button" class="pay-method" data-method="Credit Card">Credit Card</button>
+            <button type="button" class="pay-method" data-method="Binance USDT">Binance USDT</button>
+            <button type="button" class="pay-method" data-method="JazzCash">JazzCash</button>
           </div>
 
-          <div class="payment-info-box" id="payment-info-box">
-            Send USD equivalent to <strong>JazzCash: 0300-0000000</strong> and enter your Transaction ID below.
+          <div class="payment-info-box" id="payment-info-box"></div>
+
+          <!-- Real PayPal SDK Smart Buttons Mount Point -->
+          <div id="paypal-button-container" class="paypal-container hidden"></div>
+
+          <div id="manual-checkout-fields" class="manual-checkout-fields">
+            <input type="text" id="buyer-name" placeholder="Your Full Name" required />
+            <input type="email" id="buyer-email" placeholder="Email (for instant delivery)" required />
+            <input type="text" id="buyer-txid" placeholder="Transaction ID / Reference" />
+            <button type="submit" class="btn btn-glow btn-full" id="checkout-submit-btn">Pay &amp; Complete Order</button>
           </div>
-
-          <input type="text" id="buyer-name" placeholder="Your Full Name" required />
-          <input type="email" id="buyer-email" placeholder="Email (for instant delivery)" required />
-          <input type="text" id="buyer-txid" placeholder="Transaction ID / Reference (optional for Card)" />
-
-          <button type="submit" class="btn btn-glow btn-full">Pay &amp; Complete Order</button>
         </form>
       </div>
     </aside>
