@@ -1,39 +1,30 @@
 // =========================================================
-// NovaHub — 3D Background, Cloudflare Auth, Profile,
-// Premium Plans & Keys, and Real PayPal/Card Checkout
+// NovaHub Winterland — 3D Snow, Cloudflare Auth, Profile,
+// 5 Shop-Pro Keys, 4s Redirect Download & PayPal/Card Popup
 // =========================================================
 
-// =========================================================
-// REAL PAYMENT & SECURITY CONFIGURATION (Edit these!)
-// =========================================================
 const SECURITY_CONFIG = {
-  // Replace with your real Cloudflare Turnstile Site Key from dash.cloudflare.com
-  // Default below is Cloudflare's official test key ("1x00000000000000000000AA")
+  // Replace with your Cloudflare Turnstile Site Key from dash.cloudflare.com
   turnstileSiteKey: "1x00000000000000000000AA"
 };
 
-const PAYMENT_CONFIG = {
-  // 1. Get your Live Client ID from https://developer.paypal.com/dashboard/applications/live
-  paypalClientId: "YOUR_PAYPAL_CLIENT_ID",
-  // 2. Get your Stripe Payment Link from https://dashboard.stripe.com/payment-links
-  stripePaymentLink: "https://buy.stripe.com/YOUR_REAL_PAYMENT_LINK",
-  // 3. Binance Pay / USDT & JazzCash details
-  binanceId: "12345678",
-  usdtTrc20: "TXyz...YourRealTRC20WalletAddress",
-  jazzCashNumber: "0300-0000000"
-};
+const WHATSAPP_NUMBER = "+44 7700 174593";
+const WHATSAPP_URL = "https://wa.me/447700174593";
+const CAPCUT_MOD_URL = "https://liteapks.com/download/capcut-311";
 
 // =========================================================
-// 1. 3D Animated Particle Starfield Canvas
+// 1. Magical Winterland 3D Falling Snow Canvas
 // =========================================================
-(function init3DBackground() {
+let snowBurstMultiplier = 1;
+
+(function initWinterSnow3D() {
   const canvas = document.getElementById("bg-3d-canvas");
   const ctx = canvas.getContext("2d");
   let width, height;
-  const particles = [];
-  const COUNT = 110;
-  const colors = ["#22d3ee", "#f43f5e", "#f59e0b", "#a855f7", "#10b981"];
-  let mouseX = 0, mouseY = 0;
+  const flakes = [];
+  const FLAKE_COUNT = 160;
+  const tintPalette = ["#ffffff", "#e0f2fe", "#bae6fd", "#f5d0fe", "#fde68a"];
+  let mouseX = 0;
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -43,74 +34,135 @@ const PAYMENT_CONFIG = {
   resize();
 
   window.addEventListener("mousemove", (e) => {
-    mouseX = (e.clientX / width - 0.5) * 2;
-    mouseY = (e.clientY / height - 0.5) * 2;
+    mouseX = (e.clientX / width - 0.5) * 1.6;
   });
 
-  for (let i = 0; i < COUNT; i++) {
-    particles.push({
-      x: (Math.random() - 0.5) * 1600,
-      y: (Math.random() - 0.5) * 1000,
-      z: Math.random() * 1000 + 100,
-      color: colors[i % colors.length],
-      size: Math.random() * 2.4 + 1
+  for (let i = 0; i < FLAKE_COUNT; i++) {
+    flakes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      z: Math.random() * 3 + 0.5,
+      r: Math.random() * 3.2 + 1.1,
+      drift: Math.random() * Math.PI * 2,
+      color: tintPalette[i % tintPalette.length]
     });
   }
 
   function animate() {
-    ctx.fillStyle = "rgba(9, 11, 22, 0.35)";
-    ctx.fillRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
 
-    const cx = width / 2;
-    const cy = height / 2;
+    for (const f of flakes) {
+      f.drift += 0.018;
+      f.y += (0.65 + f.z * 0.65) * snowBurstMultiplier;
+      f.x += Math.sin(f.drift) * 0.65 + mouseX * f.z * 0.45;
 
-    for (const p of particles) {
-      p.z -= 2.4;
-      if (p.z <= 1) {
-        p.z = 1000;
-        p.x = (Math.random() - 0.5) * 1600;
-        p.y = (Math.random() - 0.5) * 1000;
+      if (f.y > height + 10) {
+        f.y = -10;
+        f.x = Math.random() * width;
       }
-
-      const scale = 420 / p.z;
-      const sx = cx + (p.x - mouseX * 140) * scale;
-      const sy = cy + (p.y - mouseY * 140) * scale;
-      const r = Math.max(0.6, p.size * scale);
+      if (f.x > width + 10) f.x = -10;
+      if (f.x < -10) f.x = width + 10;
 
       ctx.beginPath();
-      ctx.arc(sx, sy, r, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.min(1, (1000 - p.z) / 600);
+      ctx.arc(f.x, f.y, f.r * (f.z * 0.45), 0, Math.PI * 2);
+      ctx.fillStyle = f.color;
+      ctx.globalAlpha = Math.min(0.95, 0.35 + f.z * 0.22);
+      ctx.shadowBlur = f.z > 2 ? 8 : 0;
+      ctx.shadowColor = "#bae6fd";
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
     requestAnimationFrame(animate);
   }
   animate();
 })();
 
 // =========================================================
-// 2. Store Catalog & Premium Plans + Keys
+// 2. Web Audio Sound Effects (No external audio files needed)
+// =========================================================
+function playWinterChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51]; // C5 major sparkle
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.09 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.9);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.09);
+      osc.stop(ctx.currentTime + idx * 0.09 + 0.95);
+    });
+  } catch (e) {
+    // Ignore if audio context is blocked
+  }
+}
+
+function playFadeEndChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.45);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.52);
+  } catch (e) {
+    // Ignore if blocked
+  }
+}
+
+// =========================================================
+// 3. Store Catalog, 5 Shop-Pro Keys & Plans (All USD $)
 // =========================================================
 const CATALOG = [
+  // Page 1: Apps & Courses Combined
+  {
+    id: "capcut-mod-apk",
+    image: "images/capcut.png",
+    page: "apps-courses",
+    category: "Mod App",
+    title: "CapCut Mod APK",
+    meta: "v13.5 Pro Unlocked • Direct APK",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: CAPCUT_MOD_URL,
+    status: "live",
+    gradient: "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
+    description: "Premium CapCut Mod APK with all Pro templates, filters, and 4K export. Free for Pro Key members!",
+    features: ["FREE with any Shop-Pro Key or Plan", "4-Second Verified Safe Redirect", "No Watermark & 4K Export Unlocked"]
+  },
   {
     id: "capcut-pro",
     image: "images/capcut.png",
-    page: "apps",
+    page: "apps-courses",
     category: "Apps & AI",
-    title: "CapCut Pro",
+    title: "CapCut Pro (Monthly)",
     meta: "v13.4 • 185 MB • Monthly Plan",
     price: 0.20,
     unit: "/ month",
     status: "live",
     gradient: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
-    description: "Full 4K export, AI effects, auto-captions, and all pro templates unlocked.",
-    features: ["No Watermark 4K 60fps Export", "All Pro Transitions & AI Filters", "Instant App Download + Activation"]
+    description: "Official monthly CapCut Pro access with AI effects, auto-captions, and cloud templates.",
+    features: ["No Watermark 4K 60fps Export", "All Pro Transitions & AI Filters", "10% OFF for Pro Members"]
   },
   {
     id: "chatgpt-plus",
     image: "images/chatgpt.png",
-    page: "apps",
+    page: "apps-courses",
     category: "AI Plans",
     title: "ChatGPT Plus Plan",
     meta: "GPT-5 / Voice / Image Gen",
@@ -119,26 +171,12 @@ const CATALOG = [
     status: "soon",
     gradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
     description: "Shared & private monthly ChatGPT Plus subscriptions with priority access.",
-    features: ["Faster responses & priority access", "Advanced data & image tools", "Launching very soon"]
-  },
-  {
-    id: "chatgpt-team",
-    image: "images/chatgpt.png",
-    page: "apps",
-    category: "AI Plans",
-    title: "ChatGPT Pro / Team",
-    meta: "Workspace • Unlimited Access",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #14b8a6 0%, #0f766e 100%)",
-    description: "Dedicated high-limit workspace plan for creators, agencies, and coders.",
-    features: ["Higher message caps", "Team workspace sharing", "Coming Soon"]
+    features: ["Faster responses & priority access", "Advanced data & image tools", "Coming Soon"]
   },
   {
     id: "course-web",
     image: "images/courses.jpg",
-    page: "courses",
+    page: "apps-courses",
     category: "Courses",
     title: "Full-Stack Web Development",
     meta: "48 Lessons • 18h Video + Code",
@@ -147,12 +185,12 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)",
     description: "Learn HTML, CSS, JavaScript, and Node.js by building real websites & stores.",
-    features: ["48 HD Video Lessons", "Complete Source Code Included", "Certificate of Completion"]
+    features: ["48 HD Video Lessons", "Complete Source Code Included", "10% OFF for Pro Members"]
   },
   {
     id: "course-design",
     image: "images/courses.jpg",
-    page: "courses",
+    page: "apps-courses",
     category: "Courses",
     title: "UI/UX & App Design in Figma",
     meta: "32 Lessons • 12h Video",
@@ -161,12 +199,12 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #f59e0b 0%, #ea580c 100%)",
     description: "Design modern mobile apps, dashboards, and landing pages from scratch.",
-    features: ["Figma Auto-Layout & Components", "3 Real Portfolio Projects", "Lifetime Updates"]
+    features: ["Figma Auto-Layout & Components", "3 Real Portfolio Projects", "10% OFF for Pro Members"]
   },
   {
     id: "course-freelance",
     image: "images/courses.jpg",
-    page: "courses",
+    page: "apps-courses",
     category: "Courses",
     title: "Freelancing & Client Mastery",
     meta: "20 Lessons • 7h Video",
@@ -175,8 +213,10 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
     description: "Win international clients on Fiverr & Upwork with proven proposal templates.",
-    features: ["Profile & Gig SEO", "Proposal Templates", "Pricing & Payment Setup"]
+    features: ["Profile & Gig SEO", "Proposal Templates", "10% OFF for Pro Members"]
   },
+
+  // Page 2: Game Boosters
   {
     id: "turbo-fps-pro",
     image: "images/booster.png",
@@ -189,7 +229,7 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #f97316 0%, #ef4444 100%)",
     description: "Unlock smooth 90/120 FPS, clear background RAM, and stabilize ping in heavy games.",
-    features: ["One-Tap RAM & CPU Boost", "Ping Stabilizer Mode", "Lightweight 18 MB APK"]
+    features: ["One-Tap RAM & CPU Boost", "Ping Stabilizer Mode", "10% OFF for Pro Members"]
   },
   {
     id: "ping-master-ultra",
@@ -219,6 +259,8 @@ const CATALOG = [
     description: "Custom resolution, shadow control, and ultra-smooth frame rate unlocker.",
     features: ["Custom Graphics Profiles", "Anti-Heating Mode", "Coming Soon"]
   },
+
+  // Page 3: Premium VPNs
   {
     id: "nord-vpn-10m",
     image: "images/nordvpn.png",
@@ -231,7 +273,7 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
     description: "Fast, encrypted browsing and streaming with 10-month premium access.",
-    features: ["10 Months Full Access", "Ultra-Fast Streaming Servers", "No-Logs Privacy Protection"]
+    features: ["10 Months Full Access", "Ultra-Fast Streaming Servers", "10% OFF for Pro Members"]
   },
   {
     id: "express-vpn",
@@ -261,6 +303,8 @@ const CATALOG = [
     description: "CleanWeb ad-blocker and unlimited simultaneous connections.",
     features: ["CleanWeb Ad Blocker", "Unlimited Devices", "Coming Soon"]
   },
+
+  // Page 4: Free Fire Mods
   {
     id: "pato-team-1d",
     image: "images/freefire.png",
@@ -273,7 +317,7 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #9333ea 0%, #ec4899 100%)",
     description: "1-day premium access key with fast setup and APK download link.",
-    features: ["24-Hour Active Key", "Easy Setup Guide", "Instant Delivery"]
+    features: ["24-Hour Active Key", "Easy Setup Guide", "10% OFF for Pro Members"]
   },
   {
     id: "p2077king-1d",
@@ -287,7 +331,7 @@ const CATALOG = [
     status: "live",
     gradient: "linear-gradient(135deg, #e11d48 0%, #f59e0b 100%)",
     description: "1-day P2077king premium key optimized for smooth low-end & mid-range devices.",
-    features: ["24-Hour Premium Key", "Low-RAM Friendly", "Instant Key Delivery"]
+    features: ["24-Hour Premium Key", "Low-RAM Friendly", "10% OFF for Pro Members"]
   },
   {
     id: "viperx-mod",
@@ -308,17 +352,17 @@ const CATALOG = [
 const PREMIUM_PLANS = [
   {
     id: "plan-starter-vip",
-    badge: "Starter",
-    title: "Starter VIP",
+    badge: "Monthly Pro",
+    title: "Starter Pro",
     price: 4.99,
     unit: "/ month",
     popular: false,
-    description: "Unlock CapCut Pro, Turbo FPS Pro, and priority download speeds.",
+    description: "Unlock CapCut Mod APK FREE, 10% OFF store-wide, and zero ads.",
     features: [
-      "&#10003; CapCut Pro &amp; Game Boosters Included",
-      "&#10003; Fast Direct APK Downloads",
-      "&#10003; Usage &amp; Download History Saved",
-      "&#10003; Email Support"
+      "&#10003; Red Diamond Profile Icon",
+      "&#10003; CapCut Mod APK FREE Download",
+      "&#10003; 10% Discount on All Store Items",
+      "&#10003; Ad-Free Experience"
     ]
   },
   {
@@ -328,12 +372,12 @@ const PREMIUM_PLANS = [
     price: 9.99,
     unit: "/ month",
     popular: true,
-    description: "Full access to all Apps, NordVPN, Game Boosters &amp; Free Fire 1-Day keys.",
+    description: "All Pro benefits plus priority Winterland download servers & WhatsApp support.",
     features: [
-      "&#10003; Everything in Starter VIP",
-      "&#10003; NordVPN 10-Month Access Included",
-      "&#10003; Free Fire Mod Keys Included",
-      "&#10003; VIP Profile Badge &amp; Priority Support"
+      "&#10003; Red Diamond Profile Icon",
+      "&#10003; CapCut Mod APK FREE Download",
+      "&#10003; 10% Discount on All Courses, VPNs &amp; Mods",
+      "&#10003; 100% Ad-Free Store"
     ]
   },
   {
@@ -343,63 +387,63 @@ const PREMIUM_PLANS = [
     price: 24.99,
     unit: "lifetime",
     popular: false,
-    description: "One-time payment for all Courses, Apps, VPNs, and future ChatGPT plans.",
+    description: "One-time upgrade for permanent Red Diamond Pro status and lifetime savings.",
     features: [
-      "&#10003; All Online Courses Unlocked Forever",
-      "&#10003; Unlimited Apps, Boosters &amp; VPNs",
-      "&#10003; Early Access to ChatGPT &amp; Coming Soon Items",
-      "&#10003; Lifetime VIP Key Status"
+      "&#10003; Permanent Red Diamond Profile Badge",
+      "&#10003; CapCut Mod APK FREE Forever",
+      "&#10003; 10% Lifetime Discount on Everything",
+      "&#10003; Zero Ads Forever"
     ]
   }
 ];
 
-// 2 Generated Working Premium Keys
-const VALID_PREMIUM_KEYS = {
-  "NOVA-VIP-2026-8842": {
-    planId: "plan-pro-unlimited",
-    planName: "Pro Unlimited (30 Days)",
-    tier: "Pro Unlimited"
-  },
-  "NOVA-PRO-2026-9917": {
-    planId: "plan-lifetime-legend",
-    planName: "Lifetime Legend (VIP)",
-    tier: "Lifetime Legend"
-  }
+// 5 Working Shop-Pro Keys
+const VALID_PRO_KEYS = {
+  "SHOP-PRO-7K9M2X": { planName: "Winterland Pro (30 Days)" },
+  "SHOP-PRO-4Q8W5Z": { planName: "Winterland Pro (90 Days)" },
+  "SHOP-PRO-9R3N6V": { planName: "Winterland Pro (6 Months)" },
+  "SHOP-PRO-2L5P8T": { planName: "Winterland Pro (1 Year)" },
+  "SHOP-PRO-6B4H9Y": { planName: "Winterland Lifetime Legend" }
 };
+
+const STORE_PAGES = ["apps-courses", "boosters", "vpns", "mods"];
 
 const PAGE_INFO = {
-  home: { title: "All Featured Items", subtitle: "Apps, Courses, Game Boosters, VPNs, and Free Fire Mods — all in USD ($)" },
-  courses: { title: "Online Courses", subtitle: "Dedicated learning page — master coding, design, and freelancing" },
-  apps: { title: "Apps & AI Plans", subtitle: "Pro video editors, AI subscriptions, and direct app downloads" },
-  boosters: { title: "Game Boosters", subtitle: "Boost FPS, lower ping, and optimize your gaming performance" },
-  vpns: { title: "Premium VPNs", subtitle: "Secure, high-speed VPN plans at unbeatable USD prices" },
-  mods: { title: "Free Fire Mods", subtitle: "1-Day premium keys and upcoming mod panels" },
-  plans: { title: "Premium Plans & VIP Keys", subtitle: "Upgrade with PayPal/Card or activate a Premium Key" },
-  profile: { title: "My Profile & Usage", subtitle: "Your account status, redeemed keys, and download history" }
+  "apps-courses": { title: "Apps & Online Courses", subtitle: "Page 1 — CapCut Mod APK, Apps, AI Plans, and Courses (USD $)" },
+  boosters: { title: "Game Boosters", subtitle: "Page 2 — Boost FPS, reduce ping, and eliminate lag" },
+  vpns: { title: "Premium VPNs", subtitle: "Page 3 — High-speed global VPN plans in USD ($)" },
+  mods: { title: "Free Fire Mods", subtitle: "Page 4 — 1-Day keys and pro mod panels" },
+  plans: { title: "Premium Plans & Pro Keys", subtitle: "Activate a Shop-Pro Key for Red Diamond status, FREE CapCut Mod, 10% OFF & No Ads" },
+  profile: { title: "My Profile & Pro Key", subtitle: "Enter Pro Keys, track usage stats, and view your download history" }
 };
 
 // =========================================================
-// 3. State & Persistence
+// 4. State & Helpers
 // =========================================================
-let currentPage = "home";
+let currentPage = "apps-courses";
 let searchQuery = "";
-let selectedPaymentMethod = "PayPal";
-let authMode = "email"; // "email" | "phone"
+let authMode = "email";
+let paymentPopupMethod = "PayPal";
 let generatedOtp = null;
 let turnstileToken = null;
-let turnstileWidgetId = null;
-let paypalSdkLoaded = false;
+let downloadTimerId = null;
 
 let cart = JSON.parse(localStorage.getItem("novahub_cart") || "[]");
 let usersDB = JSON.parse(localStorage.getItem("novahub_users") || "{}");
 let currentUserId = localStorage.getItem("novahub_current_user") || null;
 
-// DOM Refs
+// DOM Elements
 const catalogGrid = document.getElementById("catalog-grid");
+const paginationBar = document.getElementById("pagination-bar");
+const pageIndicator = document.getElementById("page-indicator");
+const prevPageBtn = document.getElementById("prev-page-btn");
+const nextPageBtn = document.getElementById("next-page-btn");
 const plansView = document.getElementById("plans-view");
 const plansGrid = document.getElementById("plans-grid");
 const profileView = document.getElementById("profile-view");
+const downloadPage = document.getElementById("download-page");
 const heroBanner = document.getElementById("hero-banner");
+const adBanner = document.getElementById("ad-banner");
 const controlsBar = document.getElementById("controls-bar");
 const searchWrap = document.getElementById("search-wrap");
 const pageTitle = document.getElementById("page-title");
@@ -413,6 +457,7 @@ const cartFooterEl = document.getElementById("cart-footer");
 const detailModal = document.getElementById("detail-modal");
 const detailBody = document.getElementById("detail-modal-body");
 const authModal = document.getElementById("auth-modal");
+const paymentPopup = document.getElementById("payment-popup");
 const toastEl = document.getElementById("toast");
 
 let toastTimer;
@@ -420,7 +465,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
 }
 
 function getCurrentUser() {
@@ -428,17 +473,35 @@ function getCurrentUser() {
   return usersDB[currentUserId];
 }
 
+function isUserPro() {
+  const user = getCurrentUser();
+  return !!(user && user.isPro);
+}
+
 function saveUsersDB() {
   localStorage.setItem("novahub_users", JSON.stringify(usersDB));
 }
 
-function updateAuthNavbarUI() {
+function getEffectivePrice(item) {
+  if (item.price === null) return null;
+  const pro = isUserPro();
+  if (item.proFree && pro) return 0;
+  if (pro) return Number((item.price * 0.90).toFixed(2)); // 10% PRO Discount
+  return item.price;
+}
+
+function updateUIForUserState() {
   const user = getCurrentUser();
+  const pro = isUserPro();
+
   const signInBtn = document.getElementById("open-auth-btn");
   const profileBtn = document.getElementById("open-profile-btn");
   const navAvatar = document.getElementById("nav-avatar");
   const navLabel = document.getElementById("nav-user-label");
   const navVipBadge = document.getElementById("nav-vip-badge");
+
+  // Hide ads completely for Pro users
+  adBanner.classList.toggle("hidden", pro);
 
   if (!user) {
     signInBtn.classList.remove("hidden");
@@ -448,11 +511,15 @@ function updateAuthNavbarUI() {
 
   signInBtn.classList.add("hidden");
   profileBtn.classList.remove("hidden");
-  navAvatar.textContent = user.label.charAt(0).toUpperCase();
-  navLabel.textContent = user.label.length > 14 ? user.label.slice(0, 12) + "…" : user.label;
-  if (user.premiumPlan) {
+  navLabel.textContent = user.label.length > 14 ? user.label.slice(0, 12) + "..." : user.label;
+
+  if (pro) {
+    navAvatar.innerHTML = "&#128142;"; // Diamond icon
+    navAvatar.classList.add("diamond-pro");
     navVipBadge.classList.remove("hidden");
   } else {
+    navAvatar.textContent = user.label.charAt(0).toUpperCase();
+    navAvatar.classList.remove("diamond-pro");
     navVipBadge.classList.add("hidden");
   }
 }
@@ -467,15 +534,63 @@ function addUserHistory(entry) {
   saveUsersDB();
 }
 
-function userOwnsItem(itemId) {
-  const user = getCurrentUser();
-  if (!user) return false;
-  if (user.premiumPlan) return true;
-  return user.ownedItems.includes(itemId);
+// =========================================================
+// 5. Pro Key Activation + Winterland Celebration + Audio
+// =========================================================
+function triggerWinterlandCelebration() {
+  playWinterChime();
+  snowBurstMultiplier = 3.2;
+  const overlay = document.getElementById("winter-celebration");
+  overlay.classList.remove("hidden");
+
+  setTimeout(() => {
+    snowBurstMultiplier = 1;
+    overlay.classList.add("hidden");
+  }, 3400);
 }
 
+window.activateProKey = function (rawInput) {
+  const user = getCurrentUser();
+  if (!user) {
+    showToast("Please Sign In or create a Profile first to enter a Pro Key.");
+    openAuthModal();
+    return false;
+  }
+
+  const keyCode = rawInput.trim().toUpperCase();
+  const keyInfo = VALID_PRO_KEYS[keyCode];
+  if (!keyInfo) {
+    showToast("Invalid Pro Key! Format: Shop-Pro-XXXXXX");
+    return false;
+  }
+
+  if (user.redeemedKeys.includes(keyCode)) {
+    showToast("This Pro Key is already activated on your Profile.");
+    return false;
+  }
+
+  user.redeemedKeys.push(keyCode);
+  user.isPro = true;
+  user.premiumPlan = keyInfo.planName;
+  addUserHistory({
+    title: `Pro Key Activated (${keyInfo.planName})`,
+    type: "Pro Key",
+    detail: `Key: ${keyCode}`
+  });
+  saveUsersDB();
+  updateUIForUserState();
+  updateCartUI();
+  if (currentPage === "plans") renderPlans();
+  if (currentPage === "profile") renderProfile();
+  if (STORE_PAGES.includes(currentPage)) renderCatalog();
+
+  triggerWinterlandCelebration();
+  showToast("Pro Key activated! Red Diamond Profile & Ad-Free Mode unlocked.");
+  return true;
+};
+
 // =========================================================
-// 4. Cloudflare Turnstile Verification
+// 6. Cloudflare Turnstile
 // =========================================================
 function renderTurnstileWidget() {
   const container = document.getElementById("cf-turnstile-container");
@@ -486,7 +601,7 @@ function renderTurnstileWidget() {
 
   if (typeof window.turnstile !== "undefined") {
     container.innerHTML = "";
-    turnstileWidgetId = window.turnstile.render(container, {
+    window.turnstile.render(container, {
       sitekey: SECURITY_CONFIG.turnstileSiteKey,
       theme: "dark",
       callback: function (token) {
@@ -498,35 +613,32 @@ function renderTurnstileWidget() {
         turnstileToken = null;
         statusEl.textContent = "Expired — Retry";
         statusEl.classList.remove("verified");
-      },
-      "error-callback": function () {
-        turnstileToken = null;
-        statusEl.textContent = "Check Widget";
-        statusEl.classList.remove("verified");
       }
     });
   } else {
-    // Fallback notice when offline or CDN blocked
-    container.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">Cloudflare Turnstile widget loads on live HTTPS/domain. <button type="button" class="btn btn-glass btn-sm" style="margin-top:6px;" onclick="retryTurnstile()">Retry Cloudflare Check</button></p>`;
-    statusEl.textContent = "Offline / Blocked";
+    container.innerHTML = `<p style="font-size:0.78rem;color:var(--text-muted);">Cloudflare Turnstile loads on live HTTPS. <button type="button" class="btn btn-glass btn-sm" style="margin-top:6px;" onclick="retryTurnstile()">Retry Check</button></p>`;
+    statusEl.textContent = "Offline";
   }
 }
 
-window.retryTurnstile = function () {
-  renderTurnstileWidget();
-};
+window.retryTurnstile = renderTurnstileWidget;
 
 // =========================================================
-// 5. Page Navigation & Rendering
+// 7. Page Switching & Next/Prev Navigation
 // =========================================================
 window.switchPage = function (page) {
+  if (downloadTimerId) {
+    clearInterval(downloadTimerId);
+    downloadTimerId = null;
+  }
+
   currentPage = page;
   document.querySelectorAll(".nav-tab").forEach((t) => {
     t.classList.toggle("active", t.dataset.page === page);
   });
 
-  heroBanner.style.display = page === "home" ? "grid" : "none";
-  searchWrap.style.display = page === "plans" || page === "profile" ? "none" : "flex";
+  heroBanner.style.display = page === "apps-courses" ? "grid" : "none";
+  searchWrap.style.display = STORE_PAGES.includes(page) ? "flex" : "none";
   controlsBar.style.display = "flex";
 
   pageTitle.textContent = PAGE_INFO[page].title;
@@ -534,8 +646,10 @@ window.switchPage = function (page) {
   document.getElementById("nav-links").classList.remove("open");
 
   catalogGrid.classList.add("hidden");
+  paginationBar.classList.add("hidden");
   plansView.classList.add("hidden");
   profileView.classList.add("hidden");
+  downloadPage.classList.add("hidden");
 
   if (page === "plans") {
     plansView.classList.remove("hidden");
@@ -545,14 +659,39 @@ window.switchPage = function (page) {
     renderProfile();
   } else {
     catalogGrid.classList.remove("hidden");
+    paginationBar.classList.remove("hidden");
+    const idx = STORE_PAGES.indexOf(page);
+    pageIndicator.textContent = `Page ${idx + 1} of ${STORE_PAGES.length}`;
+    prevPageBtn.disabled = idx <= 0;
+    nextPageBtn.disabled = idx >= STORE_PAGES.length - 1;
     renderCatalog();
   }
 };
 
+window.goNextPage = function () {
+  const idx = STORE_PAGES.indexOf(currentPage);
+  const nextIdx = idx === -1 ? 1 : Math.min(STORE_PAGES.length - 1, idx + 1);
+  switchPage(STORE_PAGES[nextIdx]);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.goPrevPage = function () {
+  const idx = STORE_PAGES.indexOf(currentPage);
+  if (idx > 0) {
+    switchPage(STORE_PAGES[idx - 1]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+};
+
+// =========================================================
+// 8. Catalog, 4-Second Download Redirect & Plans/Profile
+// =========================================================
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
+  const pro = isUserPro();
+
   const items = CATALOG.filter((item) => {
-    const matchPage = currentPage === "home" || item.page === currentPage;
+    const matchPage = q ? true : item.page === currentPage;
     const matchSearch =
       !q ||
       item.title.toLowerCase().includes(q) ||
@@ -570,15 +709,39 @@ function renderCatalog() {
     .map((item) => {
       const isSoon = item.status === "soon";
       const inCart = cart.some((c) => c.id === item.id);
-      const owned = userOwnsItem(item.id);
+      const isProFree = !!(item.proFree && pro);
+      const effectivePrice = getEffectivePrice(item);
 
+      // Badge on top right of image
+      let statusBadge = `<span class="status-badge status-live">Available</span>`;
+      if (isSoon) {
+        statusBadge = `<span class="status-badge status-soon">Coming Soon</span>`;
+      } else if (isProFree) {
+        statusBadge = `<span class="status-badge status-pro-free">FREE (PRO)</span>`;
+      } else if (pro) {
+        statusBadge = `<span class="status-badge status-discount">-10% PRO</span>`;
+      }
+
+      // Price HTML
+      let priceHtml = "";
+      if (isSoon) {
+        priceHtml = `<span style="font-size:0.95rem;color:var(--amber);">Coming Soon</span>`;
+      } else if (isProFree) {
+        priceHtml = `<span class="price-old">$${item.price.toFixed(2)}</span><span class="price-free">FREE</span>`;
+      } else if (pro) {
+        priceHtml = `<span class="price-old">$${item.price.toFixed(2)}</span>$${effectivePrice.toFixed(2)} <span class="discount-pill">10% OFF</span>`;
+      } else {
+        priceHtml = `$${item.price.toFixed(2)} <small>${item.unit}</small>`;
+      }
+
+      // Action button
       let actionBtn = "";
       if (isSoon) {
         actionBtn = `<button type="button" class="btn btn-glass btn-sm" onclick="notifySoon('${item.title}')">Notify Me</button>`;
-      } else if (owned) {
-        actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="downloadItem('${item.id}')">Download Now</button>`;
+      } else if (isProFree && item.redirectUrl) {
+        actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="startDownloadRedirect('${item.id}')">Free Download</button>`;
       } else {
-        actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="addToCart('${item.id}')">${inCart ? "In Cart" : "Buy / Get"}</button>`;
+        actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="addToCart('${item.id}')">${inCart ? "In Cart" : "Buy Now"}</button>`;
       }
 
       return `
@@ -587,9 +750,7 @@ function renderCatalog() {
             <img class="item-photo" src="${item.image}" alt="${item.title}" loading="lazy" />
             <div class="item-badges">
               <span class="cat-badge">${item.category}</span>
-              <span class="status-badge ${isSoon ? "status-soon" : "status-live"}">
-                ${isSoon ? "Coming Soon" : owned ? "Unlocked" : "Available"}
-              </span>
+              ${statusBadge}
             </div>
             <h3>${item.title}</h3>
           </div>
@@ -597,9 +758,7 @@ function renderCatalog() {
             <div class="item-meta">${item.meta}</div>
             <p class="item-desc">${item.description}</p>
             <div class="item-footer">
-              <div class="item-price">
-                ${isSoon ? `<span style="font-size:0.95rem;color:var(--amber);">Coming Soon</span>` : `$${item.price.toFixed(2)} <small>${item.unit}</small>`}
-              </div>
+              <div class="item-price">${priceHtml}</div>
               <div class="item-actions">
                 <button type="button" class="btn btn-glass btn-sm" onclick="openDetails('${item.id}')">Details</button>
                 ${actionBtn}
@@ -611,6 +770,71 @@ function renderCatalog() {
     })
     .join("");
 }
+
+window.startDownloadRedirect = function (id) {
+  const item = CATALOG.find((x) => x.id === id);
+  if (!item || !item.redirectUrl) return;
+
+  const user = getCurrentUser();
+  if (user) {
+    user.downloads = (user.downloads || 0) + 1;
+    addUserHistory({
+      title: item.title,
+      type: "Free Pro Download",
+      detail: "Redirected to download link",
+      amount: 0
+    });
+  }
+
+  // Show the 4-second smooth download page
+  heroBanner.style.display = "none";
+  controlsBar.style.display = "none";
+  catalogGrid.classList.add("hidden");
+  paginationBar.classList.add("hidden");
+  plansView.classList.add("hidden");
+  profileView.classList.add("hidden");
+  downloadPage.classList.remove("hidden");
+
+  const dlTitle = document.getElementById("dl-title");
+  const dlSeconds = document.getElementById("dl-seconds");
+  const dlFill = document.getElementById("dl-progress-fill");
+  const dlManual = document.getElementById("dl-manual-link");
+
+  dlTitle.textContent = `Preparing ${item.title}...`;
+  dlManual.href = item.redirectUrl;
+  dlManual.classList.add("hidden");
+  dlFill.style.width = "0%";
+
+  const totalMs = 4000;
+  const start = Date.now();
+
+  if (downloadTimerId) clearInterval(downloadTimerId);
+  downloadTimerId = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(100, (elapsed / totalMs) * 100);
+    const remaining = Math.max(0, (totalMs - elapsed) / 1000).toFixed(1);
+
+    dlFill.style.width = `${progress}%`;
+    dlSeconds.textContent = remaining;
+
+    if (elapsed >= totalMs) {
+      clearInterval(downloadTimerId);
+      downloadTimerId = null;
+      dlManual.classList.remove("hidden");
+      dlTitle.textContent = `${item.title} Ready!`;
+      showToast("Redirecting to your download...");
+      window.open(item.redirectUrl, "_blank", "noopener,noreferrer");
+    }
+  }, 50);
+};
+
+window.cancelDownloadRedirect = function () {
+  if (downloadTimerId) {
+    clearInterval(downloadTimerId);
+    downloadTimerId = null;
+  }
+  switchPage("apps-courses");
+};
 
 function renderPlans() {
   const user = getCurrentUser();
@@ -626,7 +850,7 @@ function renderPlans() {
           ${plan.features.map((f) => `<li>${f}</li>`).join("")}
         </ul>
         <button type="button" class="btn ${plan.popular ? "btn-glow" : "btn-glass"} btn-full" onclick="buyPlan('${plan.id}')">
-          ${isCurrent ? "Current Active Plan ✓" : `Choose ${plan.title}`}
+          ${isCurrent ? "Current Active Plan ✓" : `Buy ${plan.title}`}
         </button>
       </article>
     `;
@@ -638,30 +862,47 @@ function renderProfile() {
   if (!user) {
     profileView.innerHTML = `
       <div class="profile-history-card" style="text-align:center;padding:48px 24px;">
-        <h3 style="margin-bottom:10px;">You are not signed in</h3>
-        <p style="color:var(--text-muted);margin-bottom:20px;">Sign in with your Email or US Phone Number (+1) to save your usage, active Premium Keys, and download history.</p>
-        <button type="button" class="btn btn-glow" onclick="openAuthModal()">Sign In / Create Account</button>
+        <h3 style="margin-bottom:10px;">Sign In to Access Your Profile</h3>
+        <p style="color:var(--text-muted);margin-bottom:20px;">Create your profile with Email or US Phone Number (+1) to unlock the Pro Key option and save your download history.</p>
+        <button type="button" class="btn btn-glow" onclick="openAuthModal()">Sign In / Create Profile</button>
       </div>
     `;
     return;
   }
 
+  const pro = !!user.isPro;
+
   profileView.innerHTML = `
     <div class="profile-header-card">
       <div class="profile-identity">
-        <div class="profile-avatar-lg">${user.label.charAt(0).toUpperCase()}</div>
+        <div class="profile-avatar-lg ${pro ? "diamond-pro" : ""}">
+          ${pro ? "&#128142;" : user.label.charAt(0).toUpperCase()}
+        </div>
         <div>
-          <h3 style="font-family:var(--font-display);font-size:1.4rem;">${user.label}</h3>
-          <p style="font-size:0.86rem;color:var(--text-muted);">Login via ${user.method === "phone" ? "US Phone (+1)" : "Email"} &bull; Joined ${user.joined}</p>
-          <span class="status-badge ${user.premiumPlan ? "status-live" : "status-soon"}" style="display:inline-block;margin-top:6px;">
-            ${user.premiumPlan ? `VIP: ${user.premiumPlan}` : "Free Account"}
+          <h3 style="font-family:var(--font-display);font-size:1.45rem;">${user.label}</h3>
+          <p style="font-size:0.86rem;color:var(--text-muted);">Signed in with ${user.method === "phone" ? "US Phone (+1)" : "Email"} &bull; Joined ${user.joined}</p>
+          <span class="status-badge ${pro ? "status-discount" : "status-soon"}" style="display:inline-block;margin-top:6px;">
+            ${pro ? `RED DIAMOND PRO &bull; ${user.premiumPlan}` : "Free Account (Ads Enabled)"}
           </span>
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-glow btn-sm" onclick="switchPage('plans')">Upgrade / Redeem Key</button>
+        <button type="button" class="btn btn-glass btn-sm" onclick="switchPage('apps-courses')">Back to Store</button>
         <button type="button" class="btn btn-glass btn-sm" onclick="signOutUser()">Sign Out</button>
       </div>
+    </div>
+
+    <!-- Pro Key Option Inside Profile -->
+    <div class="profile-key-box">
+      <div>
+        <span class="hero-tag" style="margin-bottom:6px;">Pro Key Option</span>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;">Activate Your Shop-Pro Key</h3>
+        <p style="font-size:0.86rem;color:var(--text-soft);">Unlock the glowing Red Diamond icon, FREE CapCut Mod APK, 10% OFF everything, and Ad-Free browsing.</p>
+      </div>
+      <form id="profile-pro-key-form" class="key-redeem-form" onsubmit="handleProfileKeySubmit(event)">
+        <input type="text" id="profile-pro-key-input" placeholder="Shop-Pro-XXXXXX" required />
+        <button type="submit" class="btn btn-glow">Activate Key</button>
+      </form>
     </div>
 
     <div class="profile-stats-row">
@@ -670,21 +911,21 @@ function renderProfile() {
         <span>Total Downloads</span>
       </div>
       <div class="stat-box">
-        <strong>${user.orders || 0}</strong>
-        <span>Orders Completed</span>
-      </div>
-      <div class="stat-box">
         <strong>${user.redeemedKeys.length}</strong>
-        <span>Premium Keys Used</span>
+        <span>Pro Keys Active</span>
       </div>
       <div class="stat-box">
-        <strong>$${(user.totalSpent || 0).toFixed(2)}</strong>
-        <span>Total Spent (USD)</span>
+        <strong>${pro ? "10% OFF" : "0%"}</strong>
+        <span>Member Discount</span>
+      </div>
+      <div class="stat-box">
+        <strong>${pro ? "Ad-Free" : "Standard"}</strong>
+        <span>Account Mode</span>
       </div>
     </div>
 
     <div class="profile-history-card">
-      <h3>Usage, Orders &amp; Download History</h3>
+      <h3>Usage &amp; Download History</h3>
       <div class="history-list">
         ${
           user.history.length
@@ -704,99 +945,40 @@ function renderProfile() {
                 `
                 )
                 .join("")
-            : `<p style="color:var(--text-muted);">No downloads or orders yet. Download an app or redeem a Premium Key to see your activity here.</p>`
+            : `<p style="color:var(--text-muted);">No downloads or keys recorded yet.</p>`
         }
       </div>
     </div>
   `;
 }
 
-// =========================================================
-// 6. Downloads, Keys & Details Actions
-// =========================================================
-window.downloadItem = function (id) {
-  const item = CATALOG.find((x) => x.id === id);
-  if (!item) return;
-  const user = getCurrentUser();
-  if (!user) {
-    showToast("Please Sign In first to download & save history.");
-    openAuthModal();
-    return;
+window.handleProfileKeySubmit = function (e) {
+  e.preventDefault();
+  const input = document.getElementById("profile-pro-key-input");
+  if (activateProKey(input.value)) {
+    input.value = "";
   }
-
-  user.downloads = (user.downloads || 0) + 1;
-  addUserHistory({
-    title: item.title,
-    type: "Download",
-    detail: item.meta
-  });
-  showToast(`Downloading ${item.title}... Saved to your Profile History!`);
-  if (currentPage === "profile") renderProfile();
-};
-
-window.buyPlan = function (planId) {
-  const plan = PREMIUM_PLANS.find((p) => p.id === planId);
-  if (!plan) return;
-  const planItem = {
-    id: plan.id,
-    title: `${plan.title} Plan`,
-    price: plan.price,
-    unit: plan.unit,
-    isPlan: true,
-    planTitle: plan.title
-  };
-  if (!cart.some((c) => c.id === planItem.id)) {
-    cart.push(planItem);
-    saveCart();
-    updateCartUI();
-  }
-  cartBackdrop.classList.add("open");
-  renderPayPalIfReady();
 };
 
 document.getElementById("redeem-key-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const user = getCurrentUser();
-  if (!user) {
-    showToast("Please Sign In first to activate your Premium Key.");
-    openAuthModal();
-    return;
+  const input = document.getElementById("redeem-key-input");
+  if (activateProKey(input.value)) {
+    input.value = "";
   }
-
-  const rawKey = document.getElementById("redeem-key-input").value.trim().toUpperCase();
-  const keyInfo = VALID_PREMIUM_KEYS[rawKey];
-  if (!keyInfo) {
-    showToast("Invalid Premium Key. Please check and try again.");
-    return;
-  }
-  if (user.redeemedKeys.includes(rawKey)) {
-    showToast("You have already redeemed this key on your account.");
-    return;
-  }
-
-  user.redeemedKeys.push(rawKey);
-  user.premiumPlan = keyInfo.planName;
-  addUserHistory({
-    title: `Premium Key Activated (${keyInfo.planName})`,
-    type: "VIP Key",
-    detail: `Key: ${rawKey}`
-  });
-  saveUsersDB();
-  updateAuthNavbarUI();
-  e.target.reset();
-  showToast(`Success! ${keyInfo.planName} unlocked!`);
-  renderPlans();
 });
 
 window.notifySoon = function (title) {
-  showToast(`We'll notify you as soon as ${title} launches!`);
+  showToast(`We will notify you when ${title} launches!`);
 };
 
 window.openDetails = function (id) {
   const item = CATALOG.find((x) => x.id === id);
   if (!item) return;
   const isSoon = item.status === "soon";
-  const owned = userOwnsItem(item.id);
+  const pro = isUserPro();
+  const isProFree = !!(item.proFree && pro);
+  const priceVal = getEffectivePrice(item);
 
   detailBody.innerHTML = `
     <span class="cat-badge" style="display:inline-block;margin-bottom:10px;">${item.category}</span>
@@ -808,14 +990,14 @@ window.openDetails = function (id) {
     </ul>
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <strong style="font-family:var(--font-display);font-size:1.35rem;">
-        ${isSoon ? "Coming Soon" : `$${item.price.toFixed(2)} ${item.unit}`}
+        ${isSoon ? "Coming Soon" : isProFree ? "FREE (Pro Unlocked)" : `$${priceVal.toFixed(2)} ${item.unit}`}
       </strong>
       ${
         isSoon
           ? `<button type="button" class="btn btn-glass" onclick="notifySoon('${item.title}');closeDetails();">Notify Me</button>`
-          : owned
-          ? `<button type="button" class="btn btn-glow" onclick="downloadItem('${item.id}');closeDetails();">Download Now</button>`
-          : `<button type="button" class="btn btn-glow" onclick="addToCart('${item.id}');closeDetails();">Add to Cart ($${item.price.toFixed(2)})</button>`
+          : isProFree && item.redirectUrl
+          ? `<button type="button" class="btn btn-glow" onclick="closeDetails();startDownloadRedirect('${item.id}');">Free Download</button>`
+          : `<button type="button" class="btn btn-glow" onclick="addToCart('${item.id}');closeDetails();">Add to Cart ($${priceVal.toFixed(2)})</button>`
       }
     </div>
   `;
@@ -827,7 +1009,7 @@ window.closeDetails = function () {
 };
 
 // =========================================================
-// 7. Auth Modal (Email + US Phone +1 + Cloudflare)
+// 9. Auth Modal (Email + US Phone + Cloudflare)
 // =========================================================
 window.openAuthModal = function () {
   authModal.classList.add("open");
@@ -841,9 +1023,9 @@ function closeAuthModal() {
 window.signOutUser = function () {
   currentUserId = null;
   localStorage.removeItem("novahub_current_user");
-  updateAuthNavbarUI();
+  updateUIForUserState();
   showToast("Signed out.");
-  switchPage("home");
+  switchPage("apps-courses");
 };
 
 document.getElementById("open-auth-btn").addEventListener("click", openAuthModal);
@@ -851,7 +1033,6 @@ document.getElementById("close-auth-btn").addEventListener("click", closeAuthMod
 authModal.addEventListener("click", (e) => {
   if (e.target === authModal) closeAuthModal();
 });
-
 document.getElementById("open-profile-btn").addEventListener("click", () => switchPage("profile"));
 
 document.getElementById("auth-method-tabs").addEventListener("click", (e) => {
@@ -860,7 +1041,6 @@ document.getElementById("auth-method-tabs").addEventListener("click", (e) => {
   document.querySelectorAll(".auth-method-tab").forEach((t) => t.classList.remove("active"));
   btn.classList.add("active");
   authMode = btn.dataset.auth;
-
   document.getElementById("email-auth-fields").classList.toggle("hidden", authMode !== "email");
   document.getElementById("phone-auth-fields").classList.toggle("hidden", authMode !== "phone");
 });
@@ -872,8 +1052,8 @@ document.getElementById("send-otp-btn").addEventListener("click", () => {
     return;
   }
   generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-  document.getElementById("otp-hint").textContent = `Demo OTP code: ${generatedOtp} (Connect Firebase/Twilio for real SMS).`;
-  showToast(`US Phone (+1 ${digits}) OTP code: ${generatedOtp}`);
+  document.getElementById("otp-hint").textContent = `Verification OTP: ${generatedOtp}`;
+  showToast(`US Phone (+1 ${digits}) OTP: ${generatedOtp}`);
 });
 
 document.getElementById("auth-form").addEventListener("submit", (e) => {
@@ -921,12 +1101,10 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
       label: label,
       method: authMode,
       joined: new Date().toLocaleDateString(),
+      isPro: false,
       premiumPlan: null,
       redeemedKeys: [],
-      ownedItems: [],
       downloads: 0,
-      orders: 0,
-      totalSpent: 0,
       history: []
     };
     saveUsersDB();
@@ -934,51 +1112,25 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
 
   currentUserId = userId;
   localStorage.setItem("novahub_current_user", currentUserId);
-  updateAuthNavbarUI();
+  updateUIForUserState();
   closeAuthModal();
   renderCatalog();
-  showToast(`Welcome, ${label}! Cloudflare verified.`);
+  showToast(`Welcome, ${label}! Open your Profile to enter a Pro Key.`);
 });
 
 // =========================================================
-// 8. Cart & Real PayPal / Credit Card Checkout
+// 10. Cart & PayPal / Credit Card Payment UI Popup
 // =========================================================
 function saveCart() {
   localStorage.setItem("novahub_cart", JSON.stringify(cart));
 }
 
-function completeSuccessfulOrder(methodName, buyerName, txRef) {
-  const total = cart.reduce((s, i) => s + i.price, 0);
-  const user = getCurrentUser();
-
-  if (user) {
-    user.orders = (user.orders || 0) + 1;
-    user.totalSpent = (user.totalSpent || 0) + total;
-    cart.forEach((item) => {
-      if (item.isPlan) {
-        user.premiumPlan = item.planTitle;
-      } else if (!user.ownedItems.includes(item.id)) {
-        user.ownedItems.push(item.id);
-      }
-      addUserHistory({
-        title: item.title,
-        type: methodName,
-        detail: txRef ? `Ref: ${txRef}` : "Unlocked in Profile",
-        amount: item.price
-      });
-    });
-    saveUsersDB();
-    updateAuthNavbarUI();
-  }
-
-  cart = [];
-  saveCart();
-  updateCartUI();
-  renderCatalog();
-  if (currentPage === "plans") renderPlans();
-  if (currentPage === "profile") renderProfile();
-  cartBackdrop.classList.remove("open");
-  showToast(`Payment ($${total.toFixed(2)}) successful via ${methodName} for ${buyerName}!`);
+function getCartTotal() {
+  return cart.reduce((sum, item) => {
+    if (item.isPlan) return sum + item.price;
+    const catItem = CATALOG.find((c) => c.id === item.id);
+    return sum + (catItem ? getEffectivePrice(catItem) : item.price);
+  }, 0);
 }
 
 function updateCartUI() {
@@ -990,21 +1142,22 @@ function updateCartUI() {
   }
   cartFooterEl.style.display = "block";
   cartItemsEl.innerHTML = cart
-    .map(
-      (item) => `
-      <div class="cart-item">
-        <div>
-          <h4>${item.title}</h4>
-          <span>$${item.price.toFixed(2)} ${item.unit}</span>
+    .map((item) => {
+      const catItem = item.isPlan ? null : CATALOG.find((c) => c.id === item.id);
+      const price = catItem ? getEffectivePrice(catItem) : item.price;
+      return `
+        <div class="cart-item">
+          <div>
+            <h4>${item.title}</h4>
+            <span>$${price.toFixed(2)} ${item.unit}</span>
+          </div>
+          <button type="button" class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
         </div>
-        <button type="button" class="remove-item-btn" onclick="removeFromCart('${item.id}')">Remove</button>
-      </div>
-    `
-    )
+      `;
+    })
     .join("");
 
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
-  cartTotalEl.textContent = `$${total.toFixed(2)}`;
+  cartTotalEl.textContent = `$${getCartTotal().toFixed(2)}`;
 }
 
 window.addToCart = function (id) {
@@ -1012,14 +1165,24 @@ window.addToCart = function (id) {
   if (!item || item.status === "soon") return;
   if (cart.some((c) => c.id === id)) {
     cartBackdrop.classList.add("open");
-    renderPayPalIfReady();
     return;
   }
-  cart.push(item);
+  cart.push({ id: item.id, title: item.title, price: item.price, unit: item.unit });
   saveCart();
   updateCartUI();
   renderCatalog();
-  showToast(`Added ${item.title} ($${item.price.toFixed(2)}) to cart`);
+  showToast(`Added ${item.title} to your cart.`);
+};
+
+window.buyPlan = function (planId) {
+  const plan = PREMIUM_PLANS.find((p) => p.id === planId);
+  if (!plan) return;
+  if (!cart.some((c) => c.id === plan.id)) {
+    cart.push({ id: plan.id, title: `${plan.title} Plan`, price: plan.price, unit: plan.unit, isPlan: true });
+    saveCart();
+    updateCartUI();
+  }
+  openPaymentPopup();
 };
 
 window.removeFromCart = function (id) {
@@ -1027,110 +1190,69 @@ window.removeFromCart = function (id) {
   saveCart();
   updateCartUI();
   renderCatalog();
-  renderPayPalIfReady();
 };
 
-const paymentInfoBox = document.getElementById("payment-info-box");
-const paypalContainer = document.getElementById("paypal-button-container");
-const checkoutSubmitBtn = document.getElementById("checkout-submit-btn");
-
-function renderPayPalIfReady() {
-  const isPayPalOrCard = selectedPaymentMethod === "PayPal" || selectedPaymentMethod === "Credit Card";
-  const hasRealPayPal = PAYMENT_CONFIG.paypalClientId && PAYMENT_CONFIG.paypalClientId !== "YOUR_PAYPAL_CLIENT_ID";
-
-  if (!isPayPalOrCard || !cart.length) {
-    paypalContainer.classList.add("hidden");
-    paypalContainer.innerHTML = "";
-    return;
-  }
-
-  if (hasRealPayPal) {
-    paypalContainer.classList.remove("hidden");
-    if (!paypalSdkLoaded) {
-      paypalSdkLoaded = true;
-      const script = document.createElement("script");
-      script.src = `https://www.paypal.com/sdk/js?client-id=${PAYMENT_CONFIG.paypalClientId}&currency=USD&enable-funding=card`;
-      script.onload = () => mountPayPalButtons();
-      document.head.appendChild(script);
-    } else if (window.paypal) {
-      mountPayPalButtons();
-    }
-  } else {
-    paypalContainer.classList.add("hidden");
-  }
+function openPaymentPopup() {
+  cartBackdrop.classList.remove("open");
+  document.getElementById("popup-total").textContent = `$${getCartTotal().toFixed(2)}`;
+  document.getElementById("payment-whatsapp-notice").classList.add("hidden");
+  document.getElementById("popup-payment-form").classList.remove("hidden");
+  paymentPopup.classList.add("open");
 }
 
-function mountPayPalButtons() {
-  if (!window.paypal || !cart.length) return;
-  paypalContainer.innerHTML = "";
-  const total = cart.reduce((s, i) => s + i.price, 0).toFixed(2);
-  window.paypal
-    .Buttons({
-      createOrder: (data, actions) => {
-        return actions.order.create({
-          purchase_units: [{ amount: { value: total, currency_code: "USD" } }]
-        });
-      },
-      onApprove: (data, actions) => {
-        return actions.order.capture().then((details) => {
-          const payerName = details.payer?.name?.given_name || "Customer";
-          completeSuccessfulOrder(selectedPaymentMethod, payerName, details.id);
-        });
-      }
-    })
-    .render("#paypal-button-container");
-}
-
-function updatePaymentHintUI() {
-  const total = cart.reduce((s, i) => s + i.price, 0).toFixed(2);
-  if (selectedPaymentMethod === "PayPal") {
-    const hasReal = PAYMENT_CONFIG.paypalClientId !== "YOUR_PAYPAL_CLIENT_ID";
-    paymentInfoBox.innerHTML = hasReal
-      ? `Pay <strong>$${total} USD</strong> securely using the PayPal button below.`
-      : `To enable <strong>Live PayPal</strong>, paste your PayPal Live Client ID in <code>script.js</code> (<code>PAYMENT_CONFIG.paypalClientId</code>). Below runs a test checkout.`;
-    checkoutSubmitBtn.textContent = hasReal ? "Complete Manual Order" : "Test PayPal Checkout";
-  } else if (selectedPaymentMethod === "Credit Card") {
-    const hasStripe = !PAYMENT_CONFIG.stripePaymentLink.includes("YOUR_REAL_PAYMENT_LINK");
-    paymentInfoBox.innerHTML = hasStripe
-      ? `Pay <strong>$${total} USD</strong> securely via Credit / Debit Card (Stripe).`
-      : `To accept <strong>Real Credit / Debit Cards</strong>, add your Stripe Payment Link or PayPal Client ID in <code>script.js</code>.`;
-    checkoutSubmitBtn.textContent = hasStripe ? "Pay with Card (Stripe)" : "Test Card Checkout";
-  } else if (selectedPaymentMethod === "Binance USDT") {
-    paymentInfoBox.innerHTML = `Send <strong>$${total} USDT (TRC20)</strong> to <code>${PAYMENT_CONFIG.usdtTrc20}</code> or Binance ID <strong>${PAYMENT_CONFIG.binanceId}</strong>.`;
-    checkoutSubmitBtn.textContent = "Submit USDT Order";
-  } else {
-    paymentInfoBox.innerHTML = `Send USD equivalent of <strong>$${total}</strong> to <strong>JazzCash: ${PAYMENT_CONFIG.jazzCashNumber}</strong> and paste Transaction ID.`;
-    checkoutSubmitBtn.textContent = "Submit JazzCash Order";
-  }
-  renderPayPalIfReady();
-}
-
-document.getElementById("payment-methods").addEventListener("click", (e) => {
-  const btn = e.target.closest(".pay-method");
-  if (!btn) return;
-  document.querySelectorAll(".pay-method").forEach((b) => b.classList.remove("active"));
-  btn.classList.add("active");
-  selectedPaymentMethod = btn.dataset.method;
-  updatePaymentHintUI();
+document.getElementById("open-payment-popup-btn").addEventListener("click", openPaymentPopup);
+document.getElementById("close-payment-popup-btn").addEventListener("click", () => paymentPopup.classList.remove("open"));
+paymentPopup.addEventListener("click", (e) => {
+  if (e.target === paymentPopup) paymentPopup.classList.remove("open");
 });
 
-document.getElementById("payment-form").addEventListener("submit", (e) => {
+document.getElementById("popup-payment-tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".pay-popup-tab");
+  if (!btn) return;
+  document.querySelectorAll(".pay-popup-tab").forEach((t) => t.classList.remove("active"));
+  btn.classList.add("active");
+  paymentPopupMethod = btn.dataset.method;
+  document.getElementById("paypal-step-fields").classList.toggle("hidden", paymentPopupMethod !== "PayPal");
+  document.getElementById("card-step-fields").classList.toggle("hidden", paymentPopupMethod !== "Credit Card");
+});
+
+// Completing PayPal or Credit Card steps shows incomplete payment notice + 3-second Green Icon + sound
+document.getElementById("popup-payment-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (
-    selectedPaymentMethod === "Credit Card" &&
-    !PAYMENT_CONFIG.stripePaymentLink.includes("YOUR_REAL_PAYMENT_LINK")
-  ) {
-    window.open(PAYMENT_CONFIG.stripePaymentLink, "_blank");
-    return;
+
+  if (paymentPopupMethod === "PayPal") {
+    const email = document.getElementById("paypal-email").value.trim();
+    const name = document.getElementById("paypal-note").value.trim();
+    if (!email || !email.includes("@") || !name) {
+      showToast("Please complete your PayPal email and billing name.");
+      return;
+    }
+  } else {
+    const holder = document.getElementById("card-holder").value.trim();
+    const num = document.getElementById("card-number").value.replace(/\s/g, "");
+    const exp = document.getElementById("card-expiry").value.trim();
+    const cvv = document.getElementById("card-cvv").value.trim();
+    if (!holder || num.length < 12 || !exp || cvv.length < 3) {
+      showToast("Please fill in all Credit / Debit Card fields.");
+      return;
+    }
   }
-  const name = document.getElementById("buyer-name").value.trim() || "Guest";
-  const txid = document.getElementById("buyer-txid").value.trim();
-  completeSuccessfulOrder(selectedPaymentMethod, name, txid);
-  e.target.reset();
+
+  // Show the WhatsApp notice inside the payment popup
+  document.getElementById("popup-payment-form").classList.add("hidden");
+  document.getElementById("payment-whatsapp-notice").classList.remove("hidden");
+
+  // Show 3-second Green Icon overlay, then play sound & dismiss
+  const greenOverlay = document.getElementById("green-icon-overlay");
+  greenOverlay.classList.remove("hidden");
+  setTimeout(() => {
+    playFadeEndChime();
+    greenOverlay.classList.add("hidden");
+  }, 3000);
 });
 
 // =========================================================
-// 9. Global Listeners & Init
+// 11. Global Listeners & Init
 // =========================================================
 document.querySelectorAll(".nav-tab, .brand").forEach((btn) => {
   btn.addEventListener("click", (e) => {
@@ -1144,10 +1266,7 @@ searchInput.addEventListener("input", (e) => {
   renderCatalog();
 });
 
-document.getElementById("open-cart-btn").addEventListener("click", () => {
-  cartBackdrop.classList.add("open");
-  updatePaymentHintUI();
-});
+document.getElementById("open-cart-btn").addEventListener("click", () => cartBackdrop.classList.add("open"));
 document.getElementById("close-cart-btn").addEventListener("click", () => cartBackdrop.classList.remove("open"));
 cartBackdrop.addEventListener("click", (e) => {
   if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
@@ -1162,6 +1281,6 @@ document.getElementById("mobile-menu-btn").addEventListener("click", () => {
   document.getElementById("nav-links").classList.toggle("open");
 });
 
-updateAuthNavbarUI();
-renderCatalog();
+updateUIForUserState();
+switchPage("apps-courses");
 updateCartUI();

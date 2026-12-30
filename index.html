@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaHub — Apps, Courses, VPNs, Premium Plans &amp; Gaming Store</title>
-  <meta name="description" content="Your all-in-one digital marketplace for premium apps, online courses, game boosters, VPNs, premium keys, and gaming tools." />
+  <title>NovaHub Winterland — Apps, Courses, VPNs &amp; Pro Store</title>
+  <meta name="description" content="Winterland digital store for apps, online courses, game boosters, VPNs, Free Fire mods, and Pro Keys." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 3D Animated Background Canvas -->
+  <!-- Winterland 3D Falling Snow & Frost Canvas -->
   <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
   <div class="aurora-glow glow-1" aria-hidden="true"></div>
   <div class="aurora-glow glow-2" aria-hidden="true"></div>
@@ -22,15 +22,13 @@
   <!-- Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" data-page="home">
+      <a href="#apps-courses" class="brand" data-page="apps-courses">
         <span class="brand-orb">N</span>
         <span class="brand-text">NovaHub</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
-        <button type="button" class="nav-tab active" data-page="home">All Store</button>
-        <button type="button" class="nav-tab" data-page="courses">Courses</button>
-        <button type="button" class="nav-tab" data-page="apps">Apps &amp; AI</button>
+        <button type="button" class="nav-tab active" data-page="apps-courses">Apps &amp; Courses</button>
         <button type="button" class="nav-tab" data-page="boosters">Game Boosters</button>
         <button type="button" class="nav-tab" data-page="vpns">VPNs</button>
         <button type="button" class="nav-tab" data-page="mods">FF Mods</button>
@@ -50,7 +48,7 @@
         <button type="button" class="profile-btn hidden" id="open-profile-btn" aria-label="Open Profile">
           <span class="profile-avatar" id="nav-avatar">U</span>
           <span class="profile-label" id="nav-user-label">Profile</span>
-          <span class="vip-mini-badge hidden" id="nav-vip-badge">VIP</span>
+          <span class="vip-mini-badge hidden" id="nav-vip-badge">PRO</span>
         </button>
 
         <button type="button" class="cart-btn" id="open-cart-btn" aria-label="Open Cart">
@@ -71,74 +69,110 @@
   </header>
 
   <main class="container main-content">
-    <!-- Hero Banner (Shown on Home) -->
+    <!-- Winterland Hero Banner (Shown on Main Page) -->
     <section class="hero-banner" id="hero-banner">
       <div class="hero-left">
-        <span class="hero-tag">All-in-One Digital Hub</span>
-        <h1>Apps, Courses, VPNs &amp; Gaming Tools in One Place</h1>
-        <p>Instant downloads, affordable monthly plans in USD, Cloudflare-protected login, and Premium Keys — all in one fast, colorful store.</p>
+        <span class="hero-tag">Winterland Edition</span>
+        <h1>Apps, Courses, VPNs &amp; Gaming Tools in a Magical Winter Store</h1>
+        <p>Explore Apps &amp; Courses on Page 1, or jump to Boosters, VPNs &amp; Mods on the next pages. Unlock a Pro Key for FREE CapCut Mod APK, 10% OFF everything, and an Ad-Free experience.</p>
         <div class="hero-buttons">
-          <button type="button" class="btn btn-glow" onclick="switchPage('plans')">View Premium Plans</button>
-          <button type="button" class="btn btn-glass" onclick="switchPage('courses')">Explore Courses</button>
+          <button type="button" class="btn btn-glow" onclick="switchPage('plans')">Unlock Pro Key</button>
+          <button type="button" class="btn btn-glass" onclick="goNextPage()">Next Page &rarr;</button>
         </div>
       </div>
 
       <div class="hero-stats-grid">
         <div class="stat-box">
-          <strong>$0.11+</strong>
-          <span>Starting Price</span>
+          <strong>FREE</strong>
+          <span>CapCut Mod (Pro)</span>
         </div>
         <div class="stat-box">
-          <strong>Cloudflare</strong>
-          <span>Verified Login</span>
+          <strong>10% OFF</strong>
+          <span>All Store Items (Pro)</span>
         </div>
         <div class="stat-box">
-          <strong>PayPal / Card</strong>
-          <span>USD Checkout</span>
+          <strong>No Ads</strong>
+          <span>For Pro Members</span>
         </div>
         <div class="stat-box">
-          <strong>VIP Keys</strong>
-          <span>Instant Unlock</span>
+          <strong>USD ($)</strong>
+          <span>PayPal &amp; Card</span>
         </div>
       </div>
     </section>
 
-    <!-- Search & Quick Filter Bar -->
+    <!-- Sponsored Ad Banner (Automatically hidden for Pro Users) -->
+    <section class="ad-banner" id="ad-banner">
+      <div class="ad-content">
+        <span class="ad-tag">SPONSORED AD</span>
+        <p><strong>Tired of ads and full prices?</strong> Activate a <strong>Shop-Pro Key</strong> in your Profile to remove all ads, get CapCut Mod APK FREE, and unlock 10% OFF store-wide!</p>
+      </div>
+      <button type="button" class="btn btn-glow btn-sm" onclick="switchPage('plans')">Go Ad-Free</button>
+    </section>
+
+    <!-- Controls & Search Bar -->
     <section class="controls-bar" id="controls-bar">
       <div class="page-heading">
-        <h2 id="page-title">All Featured Items</h2>
-        <p id="page-subtitle">Browse apps, courses, game boosters, VPNs, and mods</p>
+        <h2 id="page-title">Apps &amp; Online Courses</h2>
+        <p id="page-subtitle">Page 1 — Apps, AI Plans, and Structured Courses (USD $)</p>
       </div>
-      <div class="search-wrap" id="search-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="search" id="search-input" placeholder="Search CapCut, NordVPN, Turbo FPS, Courses..." aria-label="Search store" />
+      <div class="controls-right">
+        <div class="search-wrap" id="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="search-input" placeholder="Search CapCut, Courses, VPNs..." aria-label="Search store" />
+        </div>
       </div>
     </section>
 
     <!-- Dynamic Catalog Grid -->
     <section class="catalog-grid" id="catalog-grid"></section>
 
-    <!-- Premium Plans & Key Redemption Page -->
+    <!-- Page Switcher Bar (Previous / Next Page) -->
+    <section class="pagination-bar" id="pagination-bar">
+      <button type="button" class="btn btn-glass btn-sm" id="prev-page-btn" onclick="goPrevPage()">&larr; Previous Page</button>
+      <span class="page-indicator" id="page-indicator">Page 1 of 4</span>
+      <button type="button" class="btn btn-glow btn-sm" id="next-page-btn" onclick="goNextPage()">Next Page &rarr;</button>
+    </section>
+
+    <!-- 4-Second Smooth Download Redirect Page -->
+    <section class="download-page hidden" id="download-page">
+      <div class="download-card">
+        <span class="hero-tag">Pro Verified Download</span>
+        <h2 id="dl-title">Preparing CapCut Mod APK...</h2>
+        <p id="dl-subtitle">Your Pro link is verified. Redirecting safely in <strong id="dl-seconds">4.0</strong> seconds.</p>
+
+        <div class="dl-progress-track">
+          <div class="dl-progress-fill" id="dl-progress-fill"></div>
+        </div>
+
+        <div class="dl-actions">
+          <a href="#" id="dl-manual-link" target="_blank" rel="noopener noreferrer" class="btn btn-glow hidden">Open Download Now</a>
+          <button type="button" class="btn btn-glass" onclick="cancelDownloadRedirect()">&larr; Back to Store</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Plans & Pro Key Page -->
     <section class="plans-view hidden" id="plans-view">
       <div class="key-redeem-banner">
         <div class="key-banner-text">
-          <span class="hero-tag">Premium Key System</span>
-          <h3>Have a Premium Key? Redeem Now</h3>
-          <p>Enter your NovaHub VIP key to instantly unlock Premium access, unlimited downloads, and track usage in your Profile.</p>
+          <span class="hero-tag">Pro Key Activation</span>
+          <h3>Enter Your Shop-Pro Key</h3>
+          <p>Activate a Pro Key to unlock the glowing Red Diamond Profile badge, FREE CapCut Mod APK, 10% OFF all products, and zero ads.</p>
         </div>
         <form id="redeem-key-form" class="key-redeem-form">
-          <input type="text" id="redeem-key-input" placeholder="e.g. NOVA-VIP-2026-8842" required />
-          <button type="submit" class="btn btn-glow">Activate Key</button>
+          <input type="text" id="redeem-key-input" placeholder="Shop-Pro-XXXXXX" required />
+          <button type="submit" class="btn btn-glow">Activate Pro Key</button>
         </form>
       </div>
 
       <div class="plans-grid" id="plans-grid"></div>
     </section>
 
-    <!-- User Profile, Usage & Download History Page -->
+    <!-- User Profile, Pro Key & Usage History Page -->
     <section class="profile-view hidden" id="profile-view"></section>
   </main>
 
@@ -149,11 +183,11 @@
         <span class="brand-orb">N</span>
         <span class="brand-text">NovaHub</span>
       </div>
-      <p class="footer-note">All prices in USD ($). Protected by Cloudflare Turnstile. Configure PayPal &amp; Stripe in <code>script.js</code>.</p>
+      <p class="footer-note">Winterland Edition &bull; All prices in USD ($) &bull; Protected by Cloudflare Turnstile</p>
     </div>
   </footer>
 
-  <!-- Item Details / Download Modal -->
+  <!-- Item Details Modal -->
   <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true">
       <button type="button" class="close-btn" id="close-detail-btn" aria-label="Close">&times;</button>
@@ -161,7 +195,7 @@
     </div>
   </div>
 
-  <!-- Sign In / Sign Up Modal (Email + US Phone + Cloudflare Turnstile) -->
+  <!-- Sign In Modal (Email + US Phone + Cloudflare Turnstile) -->
   <div class="modal-backdrop" id="auth-modal" aria-hidden="true">
     <div class="modal-card auth-modal-card" role="dialog" aria-modal="true">
       <button type="button" class="close-btn" id="close-auth-btn" aria-label="Close">&times;</button>
@@ -169,7 +203,7 @@
       <div class="auth-header">
         <span class="hero-tag">Secure Account</span>
         <h2>Sign In to NovaHub</h2>
-        <p>Access your Profile, Premium Keys, and Download History.</p>
+        <p>Create your profile to activate Pro Keys and save download history.</p>
       </div>
 
       <div class="auth-method-tabs" id="auth-method-tabs">
@@ -178,7 +212,6 @@
       </div>
 
       <form id="auth-form" class="auth-form">
-        <!-- Email Fields -->
         <div id="email-auth-fields" class="auth-fields">
           <label class="field-label" for="auth-email">Email Address</label>
           <input type="email" id="auth-email" placeholder="you@example.com" />
@@ -186,7 +219,6 @@
           <input type="password" id="auth-password" placeholder="Enter password (min 4 chars)" />
         </div>
 
-        <!-- US Phone Fields -->
         <div id="phone-auth-fields" class="auth-fields hidden">
           <label class="field-label" for="auth-us-phone">US Phone Number (+1)</label>
           <div class="phone-input-row">
@@ -200,10 +232,9 @@
           <small class="field-hint" id="otp-hint">Click "Send OTP" to receive a verification code.</small>
         </div>
 
-        <!-- Cloudflare Turnstile Widget -->
         <div class="cf-verify-box">
           <div class="cf-header-row">
-            <span>Cloudflare Security Check</span>
+            <span>Cloudflare Verification</span>
             <span class="cf-status" id="cf-status">Waiting...</span>
           </div>
           <div id="cf-turnstile-container"></div>
@@ -214,11 +245,11 @@
     </div>
   </div>
 
-  <!-- Slide-Over Cart & Real PayPal / Card Payment Checkout Drawer -->
+  <!-- Cart Drawer -->
   <div class="drawer-backdrop" id="cart-backdrop" aria-hidden="true">
     <aside class="cart-drawer" role="dialog" aria-modal="true">
       <div class="cart-header">
-        <h3>Checkout &amp; Payment</h3>
+        <h3>Your Cart</h3>
         <button type="button" class="close-btn" id="close-cart-btn" aria-label="Close">&times;</button>
       </div>
 
@@ -229,30 +260,86 @@
           <span>Total Amount</span>
           <strong id="cart-total">$0.00</strong>
         </div>
-
-        <form id="payment-form" class="payment-form">
-          <label class="field-label">Select Payment Method</label>
-          <div class="payment-methods payment-methods-4" id="payment-methods">
-            <button type="button" class="pay-method active" data-method="PayPal">PayPal</button>
-            <button type="button" class="pay-method" data-method="Credit Card">Credit Card</button>
-            <button type="button" class="pay-method" data-method="Binance USDT">Binance USDT</button>
-            <button type="button" class="pay-method" data-method="JazzCash">JazzCash</button>
-          </div>
-
-          <div class="payment-info-box" id="payment-info-box"></div>
-
-          <!-- Real PayPal SDK Smart Buttons Mount Point -->
-          <div id="paypal-button-container" class="paypal-container hidden"></div>
-
-          <div id="manual-checkout-fields" class="manual-checkout-fields">
-            <input type="text" id="buyer-name" placeholder="Your Full Name" required />
-            <input type="email" id="buyer-email" placeholder="Email (for instant delivery)" required />
-            <input type="text" id="buyer-txid" placeholder="Transaction ID / Reference" />
-            <button type="submit" class="btn btn-glow btn-full" id="checkout-submit-btn">Pay &amp; Complete Order</button>
-          </div>
-        </form>
+        <button type="button" class="btn btn-glow btn-full" id="open-payment-popup-btn">Proceed to Payment</button>
       </div>
     </aside>
+  </div>
+
+  <!-- Payment Method UI Popup Modal (PayPal & Credit Card Only) -->
+  <div class="modal-backdrop" id="payment-popup" aria-hidden="true">
+    <div class="modal-card payment-popup-card" role="dialog" aria-modal="true">
+      <button type="button" class="close-btn" id="close-payment-popup-btn" aria-label="Close">&times;</button>
+
+      <div class="auth-header">
+        <span class="hero-tag">Secure USD Checkout</span>
+        <h2>Complete Your Payment</h2>
+        <p>Total due: <strong id="popup-total" style="color:var(--cyan);">$0.00</strong></p>
+      </div>
+
+      <div class="auth-method-tabs" id="popup-payment-tabs">
+        <button type="button" class="pay-popup-tab active" data-method="PayPal">PayPal</button>
+        <button type="button" class="pay-popup-tab" data-method="Credit Card">Credit / Debit Card</button>
+      </div>
+
+      <form id="popup-payment-form" class="auth-form">
+        <!-- Step: PayPal -->
+        <div id="paypal-step-fields" class="auth-fields">
+          <label class="field-label" for="paypal-email">PayPal Account Email</label>
+          <input type="email" id="paypal-email" placeholder="buyer@paypal.com" />
+          <label class="field-label" for="paypal-note">Billing Name</label>
+          <input type="text" id="paypal-note" placeholder="Full Name" />
+        </div>
+
+        <!-- Step: Credit Card -->
+        <div id="card-step-fields" class="auth-fields hidden">
+          <label class="field-label" for="card-holder">Cardholder Name</label>
+          <input type="text" id="card-holder" placeholder="John Doe" />
+          <label class="field-label" for="card-number">Card Number</label>
+          <input type="text" id="card-number" placeholder="4532 •••• •••• 8812" maxlength="19" />
+          <div class="otp-row">
+            <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" />
+            <input type="password" id="card-cvv" placeholder="CVV" maxlength="4" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-glow btn-full" id="popup-pay-submit-btn">Complete Payment</button>
+      </form>
+
+      <!-- Payment Incomplete + WhatsApp Join Notice -->
+      <div class="payment-whatsapp-notice hidden" id="payment-whatsapp-notice">
+        <div class="notice-badge">Payment Method Notice</div>
+        <h3>Payment System Is Still Under Construction</h3>
+        <p>Our automated PayPal &amp; Credit Card gateway is not fully built yet. Join our WhatsApp number to get your <strong>Shop-Pro Key</strong> instantly!</p>
+        <a href="https://wa.me/447700174593" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.531c.281-.312.609-.391.813-.391h.578c.188 0 .438-.078.688.516.25.594.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
+          </svg>
+          <span>Join WhatsApp: +44 7700 174593</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Second Green Icon Popup Overlay -->
+  <div class="green-icon-overlay hidden" id="green-icon-overlay" aria-hidden="true">
+    <div class="green-icon-box">
+      <div class="green-icon-circle">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.531c.281-.312.609-.391.813-.391h.578c.188 0 .438-.078.688.516.25.594.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.359.078.125.078.734-.172 1.438z"/>
+        </svg>
+      </div>
+      <strong>+44 7700 174593</strong>
+      <span>Contact WhatsApp for your Pro Key</span>
+    </div>
+  </div>
+
+  <!-- Winterland Celebration Overlay (Shown when Pro Key Activated) -->
+  <div class="winter-celebration hidden" id="winter-celebration" aria-hidden="true">
+    <div class="winter-celebration-card">
+      <div class="diamond-burst">&#128142;</div>
+      <h2>Winterland Pro Unlocked!</h2>
+      <p>Your Red Diamond Profile is active. CapCut Mod APK is FREE, all other items are 10% OFF, and all ads are removed!</p>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
