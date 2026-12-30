@@ -48,6 +48,7 @@
         <button type="button" class="profile-btn hidden" id="open-profile-btn" aria-label="Open Profile">
           <span class="profile-avatar" id="nav-avatar">U</span>
           <span class="profile-label" id="nav-user-label">Profile</span>
+          <span class="golden-lv-badge" id="nav-level-badge">&#9733; Lv.1</span>
           <span class="vip-mini-badge hidden" id="nav-vip-badge">PRO</span>
         </button>
 
@@ -339,6 +340,51 @@
       <div class="diamond-burst">&#128142;</div>
       <h2>Winterland Pro Unlocked!</h2>
       <p>Your Red Diamond Profile is active. CapCut Mod APK is FREE, all other items are 10% OFF, and all ads are removed!</p>
+    </div>
+  </div>
+
+  <!-- Free Fire Winterland 10s Trailer Intro Overlay -->
+  <div class="trailer-overlay hidden" id="winter-trailer-overlay" aria-modal="true" role="dialog">
+    <div class="trailer-stage">
+      <canvas id="trailer-canvas"></canvas>
+      <div class="trailer-content" id="trailer-content">
+        <span class="hero-tag">Free Fire Winterland Trailer</span>
+        <h2 id="trailer-scene-title">Enter the Frozen Battleground</h2>
+        <p id="trailer-scene-sub">Tap Play to watch the 10-second Winterland preview and unlock the store.</p>
+
+        <button type="button" class="btn-play-trailer" id="play-trailer-btn">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span>Play Trailer (10s)</span>
+        </button>
+
+        <div class="trailer-timer-wrap hidden" id="trailer-timer-wrap">
+          <div class="trailer-countdown" id="trailer-countdown">10s</div>
+          <div class="dl-progress-track">
+            <div class="dl-progress-fill" id="trailer-progress-fill"></div>
+          </div>
+          <small style="color:var(--ice);">Opening NovaHub Store automatically...</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7-Second VIP Golden Doomsday Trial Floating Bar -->
+  <div class="doomsday-trial-box hidden" id="doomsday-trial-box">
+    <button type="button" class="doomsday-btn" id="claim-trial-btn">
+      <span class="doomsday-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+        </svg>
+      </span>
+      <span class="doomsday-text">
+        <strong>VIP Golden Doomsday Trial</strong>
+        <small>Login now to get 1-Day Free Premium! (<span id="doomsday-sec">7.0</span>s)</small>
+      </span>
+    </button>
+    <div class="doomsday-timer-track">
+      <div class="doomsday-timer-fill" id="doomsday-timer-fill"></div>
     </div>
   </div>
 

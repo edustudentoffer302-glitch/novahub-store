@@ -1,6 +1,5 @@
 // =========================================================
-// NovaHub Winterland — 3D Snow, Cloudflare Auth, Profile,
-// 5 Shop-Pro Keys, 4s Redirect Download & PayPal/Card Popup
+// NovaHub Winterland — Complete Storefront Logic
 // =========================================================
 
 const SECURITY_CONFIG = {
@@ -9,8 +8,6 @@ const SECURITY_CONFIG = {
 };
 
 const WHATSAPP_NUMBER = "+44 7700 174593";
-const WHATSAPP_URL = "https://wa.me/447700174593";
-const CAPCUT_MOD_URL = "https://liteapks.com/download/capcut-311";
 
 // =========================================================
 // 1. Magical Winterland 3D Falling Snow Canvas
@@ -79,13 +76,13 @@ let snowBurstMultiplier = 1;
 })();
 
 // =========================================================
-// 2. Web Audio Sound Effects (No external audio files needed)
+// 2. Web Audio Sound Effects
 // =========================================================
 function playWinterChime() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioCtx();
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51]; // C5 major sparkle
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -99,9 +96,7 @@ function playWinterChime() {
       osc.start(ctx.currentTime + idx * 0.09);
       osc.stop(ctx.currentTime + idx * 0.09 + 0.95);
     });
-  } catch (e) {
-    // Ignore if audio context is blocked
-  }
+  } catch (e) {}
 }
 
 function playFadeEndChime() {
@@ -119,9 +114,7 @@ function playFadeEndChime() {
     gain.connect(ctx.destination);
     osc.start();
     osc.stop(ctx.currentTime + 0.52);
-  } catch (e) {
-    // Ignore if blocked
-  }
+  } catch (e) {}
 }
 
 // =========================================================
@@ -139,11 +132,75 @@ const CATALOG = [
     price: 1.00,
     unit: "one-time",
     proFree: true,
-    redirectUrl: CAPCUT_MOD_URL,
+    redirectUrl: "https://liteapks.com/download/capcut-311",
     status: "live",
     gradient: "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)",
-    description: "Premium CapCut Mod APK with all Pro templates, filters, and 4K export. Free for Pro Key members!",
-    features: ["FREE with any Shop-Pro Key or Plan", "4-Second Verified Safe Redirect", "No Watermark & 4K Export Unlocked"]
+    description: "Premium CapCut Mod APK with all Pro templates, filters, and 4K export. Free for Pro members!",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "No Watermark & 4K Export Unlocked"]
+  },
+  {
+    id: "tiktok-live-apk",
+    image: "images/tiktok.svg",
+    page: "apps-courses",
+    category: "Mod App",
+    title: "TikTok Live APK",
+    meta: "Premium Mod • No Watermark",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://getmodsapk.com/tiktok-premium-mod-apk/download/705596/",
+    status: "live",
+    gradient: "linear-gradient(135deg, #09090b 0%, #be185d 100%)",
+    description: "TikTok Premium Mod APK with Live features, ad-free feed, and watermark-free downloads.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "Watermark-Free Downloads & Live"]
+  },
+  {
+    id: "inshot-premium-apk",
+    image: "images/inshot.svg",
+    page: "apps-courses",
+    category: "Mod App",
+    title: "InShot Premium APK",
+    meta: "Pro Unlocked • All Filters",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://webapks.com/inshot-mod/download/",
+    status: "live",
+    gradient: "linear-gradient(135deg, #f97316 0%, #db2777 100%)",
+    description: "InShot Pro Mod APK with unlocked effects, stickers, fonts, and ultra HD export.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "No Ads & No Watermark"]
+  },
+  {
+    id: "gta5-mobile",
+    image: "images/gta5.svg",
+    page: "apps-courses",
+    category: "Mobile Game",
+    title: "GTA 5 For Mobile",
+    meta: "Android APK • Los Santos Edition",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://liteapks.com/download/grand-theft-auto-v-gta-5-20276",
+    status: "live",
+    gradient: "linear-gradient(135deg, #14532d 0%, #ca8a04 100%)",
+    description: "Experience Grand Theft Auto V on mobile with optimized controls and HD graphics.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "Optimized Mobile Controls"]
+  },
+  {
+    id: "truecaller-premium",
+    image: "images/truecaller.svg",
+    page: "apps-courses",
+    category: "Mod App",
+    title: "Truecaller Premium",
+    meta: "Gold Caller ID • Spam Blocker",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://liteapks.com/download/truecaller-89",
+    status: "live",
+    gradient: "linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%)",
+    description: "Truecaller Premium Gold unlocked with advanced spam protection and no ads.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "Who Viewed My Profile & Call Recording"]
   },
   {
     id: "capcut-pro",
@@ -163,14 +220,14 @@ const CATALOG = [
     id: "chatgpt-plus",
     image: "images/chatgpt.png",
     page: "apps-courses",
-    category: "AI Plans",
+    category: "AI Plan",
     title: "ChatGPT Plus Plan",
     meta: "GPT-5 / Voice / Image Gen",
     price: null,
     unit: "",
     status: "soon",
     gradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
-    description: "Shared & private monthly ChatGPT Plus subscriptions with priority access.",
+    description: "Shared & private monthly ChatGPT Plus subscription with priority access.",
     features: ["Faster responses & priority access", "Advanced data & image tools", "Coming Soon"]
   },
   {
@@ -262,6 +319,38 @@ const CATALOG = [
 
   // Page 3: Premium VPNs
   {
+    id: "speedy-quark-vpn",
+    image: "images/speedyquark.svg",
+    page: "vpns",
+    category: "Premium VPN",
+    title: "Speedy Quark VPN Premium",
+    meta: "VIP Servers • Ultra Low Ping",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://liteapks.com/download/speedy-quark-vpn-393163",
+    status: "live",
+    gradient: "linear-gradient(135deg, #0e7490 0%, #4338ca 100%)",
+    description: "Speedy Quark VPN Premium Mod APK with VIP gaming & streaming servers unlocked.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "Unlimited Bandwidth & VIP Nodes"]
+  },
+  {
+    id: "proton-vpn-premium",
+    image: "images/protonvpn.svg",
+    page: "vpns",
+    category: "Premium VPN",
+    title: "Proton VPN Premium",
+    meta: "Swiss Privacy • Plus Servers",
+    price: 1.00,
+    unit: "one-time",
+    proFree: true,
+    redirectUrl: "https://liteapks.com/download/proton-vpn-837621",
+    status: "live",
+    gradient: "linear-gradient(135deg, #4c1d95 0%, #0891b2 100%)",
+    description: "Proton VPN Premium APK with Secure Core, NetShield ad-blocker, and high-speed Plus servers.",
+    features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "NetShield & Streaming Unlocked"]
+  },
+  {
     id: "nord-vpn-10m",
     image: "images/nordvpn.png",
     page: "vpns",
@@ -288,20 +377,6 @@ const CATALOG = [
     gradient: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
     description: "Lightning-fast global servers for gaming, streaming, and privacy.",
     features: ["Lightway Protocol", "Multi-Device Support", "Coming Soon"]
-  },
-  {
-    id: "surfshark-vpn",
-    image: "images/nordvpn.png",
-    page: "vpns",
-    category: "Premium VPN",
-    title: "Surfshark Unlimited",
-    meta: "Unlimited Devices",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)",
-    description: "CleanWeb ad-blocker and unlimited simultaneous connections.",
-    features: ["CleanWeb Ad Blocker", "Unlimited Devices", "Coming Soon"]
   },
 
   // Page 4: Free Fire Mods
@@ -357,10 +432,11 @@ const PREMIUM_PLANS = [
     price: 4.99,
     unit: "/ month",
     popular: false,
-    description: "Unlock CapCut Mod APK FREE, 10% OFF store-wide, and zero ads.",
+    isLegend: false,
+    description: "Unlock all Pro Mod APKs FREE, 10% OFF store-wide, and zero ads.",
     features: [
       "&#10003; Red Diamond Profile Icon",
-      "&#10003; CapCut Mod APK FREE Download",
+      "&#10003; CapCut, TikTok, InShot, GTA 5 &amp; VPN APKs FREE",
       "&#10003; 10% Discount on All Store Items",
       "&#10003; Ad-Free Experience"
     ]
@@ -372,27 +448,29 @@ const PREMIUM_PLANS = [
     price: 9.99,
     unit: "/ month",
     popular: true,
+    isLegend: false,
     description: "All Pro benefits plus priority Winterland download servers & WhatsApp support.",
     features: [
       "&#10003; Red Diamond Profile Icon",
-      "&#10003; CapCut Mod APK FREE Download",
-      "&#10003; 10% Discount on All Courses, VPNs &amp; Mods",
+      "&#10003; All Pro Mod Apps &amp; VPNs FREE",
+      "&#10003; 10% Discount on All Courses &amp; Mods",
       "&#10003; 100% Ad-Free Store"
     ]
   },
   {
     id: "plan-lifetime-legend",
-    badge: "Best Value",
+    badge: "Legend Tier",
     title: "Lifetime Legend",
     price: 24.99,
     unit: "lifetime",
     popular: false,
-    description: "One-time upgrade for permanent Red Diamond Pro status and lifetime savings.",
+    isLegend: true,
+    description: "Permanent Legend VIP upgrade with Red Diamond status, all Pro Mod APKs FREE forever, and lifetime discounts.",
     features: [
       "&#10003; Permanent Red Diamond Profile Badge",
-      "&#10003; CapCut Mod APK FREE Forever",
+      "&#10003; Every Pro Mod App &amp; VPN FREE Forever",
       "&#10003; 10% Lifetime Discount on Everything",
-      "&#10003; Zero Ads Forever"
+      "&#10003; Zero Ads &amp; Skip Intro Trailer Forever"
     ]
   }
 ];
@@ -409,16 +487,16 @@ const VALID_PRO_KEYS = {
 const STORE_PAGES = ["apps-courses", "boosters", "vpns", "mods"];
 
 const PAGE_INFO = {
-  "apps-courses": { title: "Apps & Online Courses", subtitle: "Page 1 — CapCut Mod APK, Apps, AI Plans, and Courses (USD $)" },
+  "apps-courses": { title: "Apps, Games & Online Courses", subtitle: "Page 1 — Mod Apps, GTA 5 Mobile, ChatGPT Plus, and Courses (USD $)" },
   boosters: { title: "Game Boosters", subtitle: "Page 2 — Boost FPS, reduce ping, and eliminate lag" },
-  vpns: { title: "Premium VPNs", subtitle: "Page 3 — High-speed global VPN plans in USD ($)" },
+  vpns: { title: "Premium VPNs", subtitle: "Page 3 — Speedy Quark VPN, Proton VPN, NordVPN & more in USD ($)" },
   mods: { title: "Free Fire Mods", subtitle: "Page 4 — 1-Day keys and pro mod panels" },
-  plans: { title: "Premium Plans & Pro Keys", subtitle: "Activate a Shop-Pro Key for Red Diamond status, FREE CapCut Mod, 10% OFF & No Ads" },
-  profile: { title: "My Profile & Pro Key", subtitle: "Enter Pro Keys, track usage stats, and view your download history" }
+  plans: { title: "Premium Plans & Pro Keys", subtitle: "Activate a Shop-Pro Key or upgrade to Legend" },
+  profile: { title: "My Profile & Level", subtitle: "Golden Daily Level, Pro status, and download history" }
 };
 
 // =========================================================
-// 4. State & Helpers
+// 4. State, Daily Level & Trial Helpers
 // =========================================================
 let currentPage = "apps-courses";
 let searchQuery = "";
@@ -427,6 +505,7 @@ let paymentPopupMethod = "PayPal";
 let generatedOtp = null;
 let turnstileToken = null;
 let downloadTimerId = null;
+let doomsdayTimerId = null;
 
 let cart = JSON.parse(localStorage.getItem("novahub_cart") || "[]");
 let usersDB = JSON.parse(localStorage.getItem("novahub_users") || "{}");
@@ -440,6 +519,7 @@ const prevPageBtn = document.getElementById("prev-page-btn");
 const nextPageBtn = document.getElementById("next-page-btn");
 const plansView = document.getElementById("plans-view");
 const plansGrid = document.getElementById("plans-grid");
+const keyRedeemBanner = document.querySelector(".key-redeem-banner");
 const profileView = document.getElementById("profile-view");
 const downloadPage = document.getElementById("download-page");
 const heroBanner = document.getElementById("hero-banner");
@@ -473,20 +553,37 @@ function getCurrentUser() {
   return usersDB[currentUserId];
 }
 
-function isUserPro() {
-  const user = getCurrentUser();
-  return !!(user && user.isPro);
-}
-
 function saveUsersDB() {
   localStorage.setItem("novahub_users", JSON.stringify(usersDB));
+}
+
+// Check if user currently has Pro (either purchased Pro Key/Plan or active 1-Day Login Trial)
+function isUserPro() {
+  const user = getCurrentUser();
+  if (!user) return false;
+  if (user.purchasedPro) return true;
+  if (user.trialExpiresAt && Date.now() < user.trialExpiresAt) return true;
+  return false;
+}
+
+function hasPurchasedPro() {
+  const user = getCurrentUser();
+  return !!(user && user.purchasedPro);
+}
+
+// Daily Golden Level: Day 1 = Lv.1, Day 2 = Lv.2, Day 3 = Lv.3, etc.
+function getUserLevel(user) {
+  if (!user) return 1;
+  const startTs = user.joinedAt || Date.now();
+  const daysElapsed = Math.floor((Date.now() - startTs) / 86400000);
+  return Math.max(1, daysElapsed + 1);
 }
 
 function getEffectivePrice(item) {
   if (item.price === null) return null;
   const pro = isUserPro();
   if (item.proFree && pro) return 0;
-  if (pro) return Number((item.price * 0.90).toFixed(2)); // 10% PRO Discount
+  if (pro) return Number((item.price * 0.90).toFixed(2));
   return item.price;
 }
 
@@ -498,9 +595,9 @@ function updateUIForUserState() {
   const profileBtn = document.getElementById("open-profile-btn");
   const navAvatar = document.getElementById("nav-avatar");
   const navLabel = document.getElementById("nav-user-label");
+  const navLevelBadge = document.getElementById("nav-level-badge");
   const navVipBadge = document.getElementById("nav-vip-badge");
 
-  // Hide ads completely for Pro users
   adBanner.classList.toggle("hidden", pro);
 
   if (!user) {
@@ -511,12 +608,14 @@ function updateUIForUserState() {
 
   signInBtn.classList.add("hidden");
   profileBtn.classList.remove("hidden");
-  navLabel.textContent = user.label.length > 14 ? user.label.slice(0, 12) + "..." : user.label;
+  navLabel.textContent = user.label.length > 12 ? user.label.slice(0, 10) + "..." : user.label;
+  navLevelBadge.innerHTML = `&#9733; Lv.${getUserLevel(user)}`;
 
   if (pro) {
-    navAvatar.innerHTML = "&#128142;"; // Diamond icon
+    navAvatar.innerHTML = "&#128142;";
     navAvatar.classList.add("diamond-pro");
     navVipBadge.classList.remove("hidden");
+    navVipBadge.textContent = user.purchasedPro ? "PRO" : "1D TRIAL";
   } else {
     navAvatar.textContent = user.label.charAt(0).toUpperCase();
     navAvatar.classList.remove("diamond-pro");
@@ -535,7 +634,136 @@ function addUserHistory(entry) {
 }
 
 // =========================================================
-// 5. Pro Key Activation + Winterland Celebration + Audio
+// 5. Free Fire Winterland 10s Trailer + 7s Golden Doomsday Trial
+// =========================================================
+function initTrailerExperience() {
+  const overlay = document.getElementById("winter-trailer-overlay");
+
+  // Skip trailer if user already has Pro
+  if (isUserPro()) {
+    overlay.classList.add("hidden");
+    return;
+  }
+
+  overlay.classList.remove("hidden");
+  const canvas = document.getElementById("trailer-canvas");
+  const ctx = canvas.getContext("2d");
+  const playBtn = document.getElementById("play-trailer-btn");
+  const timerWrap = document.getElementById("trailer-timer-wrap");
+  const countdownEl = document.getElementById("trailer-countdown");
+  const progressEl = document.getElementById("trailer-progress-fill");
+  const sceneTitle = document.getElementById("trailer-scene-title");
+  const sceneSub = document.getElementById("trailer-scene-sub");
+
+  let animFrame;
+  const shards = Array.from({ length: 70 }, () => ({
+    x: Math.random() * 800,
+    y: Math.random() * 450,
+    vx: (Math.random() - 0.5) * 2.5,
+    vy: Math.random() * 2.5 + 1,
+    size: Math.random() * 5 + 2,
+    color: ["#38bdf8", "#f43f5e", "#fde047", "#ffffff"][Math.floor(Math.random() * 4)]
+  }));
+
+  function renderTrailerCanvas(fastMode) {
+    const w = (canvas.width = canvas.offsetWidth || 760);
+    const h = (canvas.height = canvas.offsetHeight || 430);
+    ctx.fillStyle = "rgba(6, 11, 25, 0.28)";
+    ctx.fillRect(0, 0, w, h);
+
+    for (const s of shards) {
+      s.x += s.vx * (fastMode ? 2.6 : 1);
+      s.y += s.vy * (fastMode ? 2.6 : 1);
+      if (s.y > h) { s.y = -10; s.x = Math.random() * w; }
+      if (s.x > w) s.x = 0;
+      if (s.x < 0) s.x = w;
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.fill();
+    }
+    animFrame = requestAnimationFrame(() => renderTrailerCanvas(fastMode));
+  }
+  renderTrailerCanvas(false);
+
+  playBtn.addEventListener("click", () => {
+    playBtn.classList.add("hidden");
+    timerWrap.classList.remove("hidden");
+    playWinterChime();
+    cancelAnimationFrame(animFrame);
+    renderTrailerCanvas(true);
+
+    const totalMs = 10000;
+    const start = Date.now();
+    const tInterval = setInterval(() => {
+      const elapsed = Date.now() - start;
+      const pct = Math.min(100, (elapsed / totalMs) * 100);
+      const secLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
+      progressEl.style.width = `${pct}%`;
+      countdownEl.textContent = `${secLeft}s`;
+
+      if (elapsed < 3400) {
+        sceneTitle.textContent = "Chapter 1: Frozen Bermuda";
+        sceneSub.textContent = "Free Fire Winterland storm incoming — gear up!";
+      } else if (elapsed < 6800) {
+        sceneTitle.textContent = "Chapter 2: Frost Strike Mods";
+        sceneSub.textContent = "Unlock CapCut, TikTok, GTA 5, VPNs & FF Mods in one hub.";
+      } else {
+        sceneTitle.textContent = "Chapter 3: Enter NovaHub";
+        sceneSub.textContent = "Claim your 1-Day VIP Trial right after the trailer!";
+      }
+
+      if (elapsed >= totalMs) {
+        clearInterval(tInterval);
+        cancelAnimationFrame(animFrame);
+        overlay.classList.add("hidden");
+        startDoomsdayTrialCountdown();
+      }
+    }, 80);
+  });
+}
+
+function startDoomsdayTrialCountdown() {
+  if (isUserPro()) return;
+  const box = document.getElementById("doomsday-trial-box");
+  const fill = document.getElementById("doomsday-timer-fill");
+  const secEl = document.getElementById("doomsday-sec");
+
+  box.classList.remove("hidden");
+  fill.style.width = "100%";
+
+  const totalMs = 7000;
+  const start = Date.now();
+
+  if (doomsdayTimerId) clearInterval(doomsdayTimerId);
+  doomsdayTimerId = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const remaining = Math.max(0, totalMs - elapsed);
+    const pct = (remaining / totalMs) * 100;
+    fill.style.width = `${pct}%`;
+    secEl.textContent = (remaining / 1000).toFixed(1);
+
+    if (remaining <= 0) {
+      clearInterval(doomsdayTimerId);
+      doomsdayTimerId = null;
+      box.classList.add("hidden");
+    }
+  }, 60);
+}
+
+document.getElementById("claim-trial-btn").addEventListener("click", () => {
+  if (doomsdayTimerId) {
+    clearInterval(doomsdayTimerId);
+    doomsdayTimerId = null;
+  }
+  document.getElementById("doomsday-trial-box").classList.add("hidden");
+  openAuthModal();
+  showToast("Sign in now to activate your 1-Day Free Premium Plan!");
+});
+
+// =========================================================
+// 6. Pro Key Activation + Winterland Celebration + Audio
 // =========================================================
 function triggerWinterlandCelebration() {
   playWinterChime();
@@ -552,7 +780,7 @@ function triggerWinterlandCelebration() {
 window.activateProKey = function (rawInput) {
   const user = getCurrentUser();
   if (!user) {
-    showToast("Please Sign In or create a Profile first to enter a Pro Key.");
+    showToast("Please Sign In first to enter a Pro Key.");
     openAuthModal();
     return false;
   }
@@ -570,6 +798,7 @@ window.activateProKey = function (rawInput) {
   }
 
   user.redeemedKeys.push(keyCode);
+  user.purchasedPro = true;
   user.isPro = true;
   user.premiumPlan = keyInfo.planName;
   addUserHistory({
@@ -585,12 +814,12 @@ window.activateProKey = function (rawInput) {
   if (STORE_PAGES.includes(currentPage)) renderCatalog();
 
   triggerWinterlandCelebration();
-  showToast("Pro Key activated! Red Diamond Profile & Ad-Free Mode unlocked.");
+  showToast("Pro Key activated! Only Legend Plan remains & all ads removed.");
   return true;
 };
 
 // =========================================================
-// 6. Cloudflare Turnstile
+// 7. Cloudflare Turnstile
 // =========================================================
 function renderTurnstileWidget() {
   const container = document.getElementById("cf-turnstile-container");
@@ -624,7 +853,7 @@ function renderTurnstileWidget() {
 window.retryTurnstile = renderTurnstileWidget;
 
 // =========================================================
-// 7. Page Switching & Next/Prev Navigation
+// 8. Page Switching & Next/Prev Navigation
 // =========================================================
 window.switchPage = function (page) {
   if (downloadTimerId) {
@@ -684,7 +913,7 @@ window.goPrevPage = function () {
 };
 
 // =========================================================
-// 8. Catalog, 4-Second Download Redirect & Plans/Profile
+// 9. Catalog, 4-Second Download Redirect & Plans/Profile
 // =========================================================
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
@@ -712,7 +941,6 @@ function renderCatalog() {
       const isProFree = !!(item.proFree && pro);
       const effectivePrice = getEffectivePrice(item);
 
-      // Badge on top right of image
       let statusBadge = `<span class="status-badge status-live">Available</span>`;
       if (isSoon) {
         statusBadge = `<span class="status-badge status-soon">Coming Soon</span>`;
@@ -722,7 +950,6 @@ function renderCatalog() {
         statusBadge = `<span class="status-badge status-discount">-10% PRO</span>`;
       }
 
-      // Price HTML
       let priceHtml = "";
       if (isSoon) {
         priceHtml = `<span style="font-size:0.95rem;color:var(--amber);">Coming Soon</span>`;
@@ -734,7 +961,6 @@ function renderCatalog() {
         priceHtml = `$${item.price.toFixed(2)} <small>${item.unit}</small>`;
       }
 
-      // Action button
       let actionBtn = "";
       if (isSoon) {
         actionBtn = `<button type="button" class="btn btn-glass btn-sm" onclick="notifySoon('${item.title}')">Notify Me</button>`;
@@ -786,7 +1012,6 @@ window.startDownloadRedirect = function (id) {
     });
   }
 
-  // Show the 4-second smooth download page
   heroBanner.style.display = "none";
   controlsBar.style.display = "none";
   catalogGrid.classList.add("hidden");
@@ -836,25 +1061,38 @@ window.cancelDownloadRedirect = function () {
   switchPage("apps-courses");
 };
 
+// When Pro Key or Plan is bought, remove all other plans & key system, leaving ONLY Legend!
 function renderPlans() {
   const user = getCurrentUser();
-  plansGrid.innerHTML = PREMIUM_PLANS.map((plan) => {
-    const isCurrent = user && user.premiumPlan === plan.title;
-    return `
-      <article class="plan-card ${plan.popular ? "popular" : ""}">
-        <span class="plan-badge">${plan.badge}</span>
-        <h3>${plan.title}</h3>
-        <div class="plan-price">$${plan.price.toFixed(2)} <small>${plan.unit}</small></div>
-        <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:18px;">${plan.description}</p>
-        <ul class="plan-features">
-          ${plan.features.map((f) => `<li>${f}</li>`).join("")}
-        </ul>
-        <button type="button" class="btn ${plan.popular ? "btn-glow" : "btn-glass"} btn-full" onclick="buyPlan('${plan.id}')">
-          ${isCurrent ? "Current Active Plan ✓" : `Buy ${plan.title}`}
-        </button>
-      </article>
-    `;
-  }).join("");
+  const boughtPro = hasPurchasedPro();
+
+  if (keyRedeemBanner) {
+    keyRedeemBanner.classList.toggle("hidden", boughtPro);
+  }
+
+  const visiblePlans = boughtPro
+    ? PREMIUM_PLANS.filter((p) => p.isLegend)
+    : PREMIUM_PLANS;
+
+  plansGrid.innerHTML = visiblePlans
+    .map((plan) => {
+      const isCurrent = user && user.premiumPlan && user.premiumPlan.includes("Legend") && plan.isLegend;
+      return `
+        <article class="plan-card ${plan.popular || plan.isLegend ? "popular" : ""}">
+          <span class="plan-badge">${plan.badge}</span>
+          <h3>${plan.title}</h3>
+          <div class="plan-price">$${plan.price.toFixed(2)} <small>${plan.unit}</small></div>
+          <p style="font-size:0.9rem;color:var(--text-soft);margin-bottom:18px;">${plan.description}</p>
+          <ul class="plan-features">
+            ${plan.features.map((f) => `<li>${f}</li>`).join("")}
+          </ul>
+          <button type="button" class="btn ${plan.popular || plan.isLegend ? "btn-glow" : "btn-glass"} btn-full" onclick="buyPlan('${plan.id}')">
+            ${isCurrent ? "Current Legend Plan ✓" : `Buy ${plan.title}`}
+          </button>
+        </article>
+      `;
+    })
+    .join("");
 }
 
 function renderProfile() {
@@ -863,14 +1101,16 @@ function renderProfile() {
     profileView.innerHTML = `
       <div class="profile-history-card" style="text-align:center;padding:48px 24px;">
         <h3 style="margin-bottom:10px;">Sign In to Access Your Profile</h3>
-        <p style="color:var(--text-muted);margin-bottom:20px;">Create your profile with Email or US Phone Number (+1) to unlock the Pro Key option and save your download history.</p>
+        <p style="color:var(--text-muted);margin-bottom:20px;">Login with Email or US Phone Number (+1) to unlock your 1-Day Free Premium Trial and track your Golden Level.</p>
         <button type="button" class="btn btn-glow" onclick="openAuthModal()">Sign In / Create Profile</button>
       </div>
     `;
     return;
   }
 
-  const pro = !!user.isPro;
+  const pro = isUserPro();
+  const boughtPro = hasPurchasedPro();
+  const level = getUserLevel(user);
 
   profileView.innerHTML = `
     <div class="profile-header-card">
@@ -879,10 +1119,19 @@ function renderProfile() {
           ${pro ? "&#128142;" : user.label.charAt(0).toUpperCase()}
         </div>
         <div>
-          <h3 style="font-family:var(--font-display);font-size:1.45rem;">${user.label}</h3>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h3 style="font-family:var(--font-display);font-size:1.45rem;">${user.label}</h3>
+            <span class="golden-lv-badge">&#9733; Lv.${level}</span>
+          </div>
           <p style="font-size:0.86rem;color:var(--text-muted);">Signed in with ${user.method === "phone" ? "US Phone (+1)" : "Email"} &bull; Joined ${user.joined}</p>
           <span class="status-badge ${pro ? "status-discount" : "status-soon"}" style="display:inline-block;margin-top:6px;">
-            ${pro ? `RED DIAMOND PRO &bull; ${user.premiumPlan}` : "Free Account (Ads Enabled)"}
+            ${
+              boughtPro
+                ? `RED DIAMOND PRO &bull; ${user.premiumPlan}`
+                : pro
+                ? "1-DAY FREE TRIAL PREMIUM ACTIVE"
+                : "Free Account (Ads Enabled)"
+            }
           </span>
         </div>
       </div>
@@ -892,27 +1141,32 @@ function renderProfile() {
       </div>
     </div>
 
-    <!-- Pro Key Option Inside Profile -->
-    <div class="profile-key-box">
-      <div>
-        <span class="hero-tag" style="margin-bottom:6px;">Pro Key Option</span>
-        <h3 style="font-family:var(--font-display);font-size:1.3rem;">Activate Your Shop-Pro Key</h3>
-        <p style="font-size:0.86rem;color:var(--text-soft);">Unlock the glowing Red Diamond icon, FREE CapCut Mod APK, 10% OFF everything, and Ad-Free browsing.</p>
-      </div>
-      <form id="profile-pro-key-form" class="key-redeem-form" onsubmit="handleProfileKeySubmit(event)">
-        <input type="text" id="profile-pro-key-input" placeholder="Shop-Pro-XXXXXX" required />
-        <button type="submit" class="btn btn-glow">Activate Key</button>
-      </form>
-    </div>
+    ${
+      boughtPro
+        ? ""
+        : `
+        <div class="profile-key-box">
+          <div>
+            <span class="hero-tag" style="margin-bottom:6px;">Pro Key Option</span>
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;">Activate Your Shop-Pro Key</h3>
+            <p style="font-size:0.86rem;color:var(--text-soft);">Unlock the glowing Red Diamond icon, FREE Mod APKs, 10% OFF everything, and Ad-Free browsing.</p>
+          </div>
+          <form id="profile-pro-key-form" class="key-redeem-form" onsubmit="handleProfileKeySubmit(event)">
+            <input type="text" id="profile-pro-key-input" placeholder="Shop-Pro-XXXXXX" required />
+            <button type="submit" class="btn btn-glow">Activate Key</button>
+          </form>
+        </div>
+      `
+    }
 
     <div class="profile-stats-row">
       <div class="stat-box">
-        <strong>${user.downloads || 0}</strong>
-        <span>Total Downloads</span>
+        <strong>&#9733; Lv.${level}</strong>
+        <span>Daily Account Level</span>
       </div>
       <div class="stat-box">
-        <strong>${user.redeemedKeys.length}</strong>
-        <span>Pro Keys Active</span>
+        <strong>${user.downloads || 0}</strong>
+        <span>Total Downloads</span>
       </div>
       <div class="stat-box">
         <strong>${pro ? "10% OFF" : "0%"}</strong>
@@ -1009,7 +1263,7 @@ window.closeDetails = function () {
 };
 
 // =========================================================
-// 9. Auth Modal (Email + US Phone + Cloudflare)
+// 10. Auth Modal (Grants 1-Day Premium Trial on Login)
 // =========================================================
 window.openAuthModal = function () {
   authModal.classList.add("open");
@@ -1024,6 +1278,7 @@ window.signOutUser = function () {
   currentUserId = null;
   localStorage.removeItem("novahub_current_user");
   updateUIForUserState();
+  renderCatalog();
   showToast("Signed out.");
   switchPage("apps-courses");
 };
@@ -1095,31 +1350,54 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
     label = `+1 (${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
   }
 
-  if (!usersDB[userId]) {
+  const isNewUser = !usersDB[userId];
+  if (isNewUser) {
     usersDB[userId] = {
       id: userId,
       label: label,
       method: authMode,
       joined: new Date().toLocaleDateString(),
-      isPro: false,
-      premiumPlan: null,
+      joinedAt: Date.now(),
+      purchasedPro: false,
+      isPro: true,
+      trialExpiresAt: Date.now() + 86400000, // 1-Day Premium Plan Active on Login!
+      premiumPlan: "1-Day Free Trial",
       redeemedKeys: [],
       downloads: 0,
-      history: []
+      history: [
+        {
+          title: "1-Day Free Premium Plan Activated",
+          type: "Login Bonus",
+          detail: "24-hour full Pro Trial unlocked",
+          date: new Date().toLocaleString()
+        }
+      ]
     };
-    saveUsersDB();
+  } else {
+    // Ensure existing non-purchased users also get a fresh 1-day trial if never claimed
+    if (!usersDB[userId].purchasedPro && !usersDB[userId].trialExpiresAt) {
+      usersDB[userId].trialExpiresAt = Date.now() + 86400000;
+      usersDB[userId].isPro = true;
+      usersDB[userId].premiumPlan = "1-Day Free Trial";
+    }
+    if (!usersDB[userId].joinedAt) {
+      usersDB[userId].joinedAt = Date.now();
+    }
   }
+  saveUsersDB();
 
   currentUserId = userId;
   localStorage.setItem("novahub_current_user", currentUserId);
   updateUIForUserState();
   closeAuthModal();
   renderCatalog();
-  showToast(`Welcome, ${label}! Open your Profile to enter a Pro Key.`);
+  if (currentPage === "plans") renderPlans();
+  if (currentPage === "profile") renderProfile();
+  showToast(`Welcome, ${label}! 1-Day Premium Plan is active.`);
 });
 
 // =========================================================
-// 10. Cart & PayPal / Credit Card Payment UI Popup
+// 11. Cart & PayPal / Credit Card Payment UI Popup
 // =========================================================
 function saveCart() {
   localStorage.setItem("novahub_cart", JSON.stringify(cart));
@@ -1216,7 +1494,6 @@ document.getElementById("popup-payment-tabs").addEventListener("click", (e) => {
   document.getElementById("card-step-fields").classList.toggle("hidden", paymentPopupMethod !== "Credit Card");
 });
 
-// Completing PayPal or Credit Card steps shows incomplete payment notice + 3-second Green Icon + sound
 document.getElementById("popup-payment-form").addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -1238,11 +1515,9 @@ document.getElementById("popup-payment-form").addEventListener("submit", (e) => 
     }
   }
 
-  // Show the WhatsApp notice inside the payment popup
   document.getElementById("popup-payment-form").classList.add("hidden");
   document.getElementById("payment-whatsapp-notice").classList.remove("hidden");
 
-  // Show 3-second Green Icon overlay, then play sound & dismiss
   const greenOverlay = document.getElementById("green-icon-overlay");
   greenOverlay.classList.remove("hidden");
   setTimeout(() => {
@@ -1252,7 +1527,7 @@ document.getElementById("popup-payment-form").addEventListener("submit", (e) => 
 });
 
 // =========================================================
-// 11. Global Listeners & Init
+// 12. Global Listeners & Init
 // =========================================================
 document.querySelectorAll(".nav-tab, .brand").forEach((btn) => {
   btn.addEventListener("click", (e) => {
@@ -1284,3 +1559,4 @@ document.getElementById("mobile-menu-btn").addEventListener("click", () => {
 updateUIForUserState();
 switchPage("apps-courses");
 updateCartUI();
+initTrailerExperience();

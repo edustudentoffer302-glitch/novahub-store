@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="gtabg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#052e16"/>
+      <stop offset="45%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="gtav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#gtabg)"/>
+  <circle cx="400" cy="195" r="145" fill="rgba(253,224,71,0.12)"/>
+  <polygon points="300,85 365,85 400,245 435,85 500,85 430,320 370,320" fill="url(#gtav)" stroke="#ffffff" stroke-width="6"/>
+  <rect x="275" y="348" width="250" height="42" rx="10" fill="#111827" stroke="#fde047" stroke-width="3"/>
+  <text x="400" y="376" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="24" letter-spacing="3">GTA V MOBILE</text>
+</svg>

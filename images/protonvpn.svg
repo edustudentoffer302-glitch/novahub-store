@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="prbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="prshield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#prbg)"/>
+  <circle cx="400" cy="200" r="145" fill="rgba(168,85,247,0.16)"/>
+  <path d="M295 120 L400 85 L505 120 L485 260 L400 335 L315 260 Z" fill="url(#prshield)" stroke="#ffffff" stroke-width="5"/>
+  <path d="M350 175 L400 140 L450 175 L435 245 L400 280 L365 245 Z" fill="#1e1b4b" opacity="0.85"/>
+  <circle cx="400" cy="205" r="18" fill="#22d3ee"/>
+  <text x="400" y="398" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="28" letter-spacing="3">PROTON VPN PRO</text>
+</svg>
