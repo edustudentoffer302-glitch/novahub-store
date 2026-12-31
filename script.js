@@ -648,12 +648,24 @@ function initTrailerExperience() {
   overlay.classList.remove("hidden");
   const canvas = document.getElementById("trailer-canvas");
   const ctx = canvas.getContext("2d");
+  const video = document.getElementById("trailer-video");
+  const contentEl = document.getElementById("trailer-content");
   const playBtn = document.getElementById("play-trailer-btn");
   const timerWrap = document.getElementById("trailer-timer-wrap");
   const countdownEl = document.getElementById("trailer-countdown");
   const progressEl = document.getElementById("trailer-progress-fill");
   const sceneTitle = document.getElementById("trailer-scene-title");
   const sceneSub = document.getElementById("trailer-scene-sub");
+
+  let hasVideoClip = false;
+  if (video) {
+    video.addEventListener("canplay", () => {
+      hasVideoClip = true;
+    });
+    video.addEventListener("error", () => {
+      hasVideoClip = false;
+    });
+  }
 
   let animFrame;
   const shards = Array.from({ length: 70 }, () => ({
@@ -690,9 +702,24 @@ function initTrailerExperience() {
   playBtn.addEventListener("click", () => {
     playBtn.classList.add("hidden");
     timerWrap.classList.remove("hidden");
-    playWinterChime();
-    cancelAnimationFrame(animFrame);
-    renderTrailerCanvas(true);
+
+    const playingVideo = !!(video && (hasVideoClip || video.readyState >= 2));
+    if (playingVideo) {
+      cancelAnimationFrame(animFrame);
+      canvas.classList.add("hidden");
+      video.classList.remove("hidden");
+      contentEl.classList.add("video-playing");
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    } else {
+      playWinterChime();
+      cancelAnimationFrame(animFrame);
+      renderTrailerCanvas(true);
+    }
 
     const totalMs = 10000;
     const start = Date.now();
@@ -703,20 +730,25 @@ function initTrailerExperience() {
       progressEl.style.width = `${pct}%`;
       countdownEl.textContent = `${secLeft}s`;
 
-      if (elapsed < 3400) {
-        sceneTitle.textContent = "Chapter 1: Frozen Bermuda";
-        sceneSub.textContent = "Free Fire Winterland storm incoming — gear up!";
-      } else if (elapsed < 6800) {
-        sceneTitle.textContent = "Chapter 2: Frost Strike Mods";
-        sceneSub.textContent = "Unlock CapCut, TikTok, GTA 5, VPNs & FF Mods in one hub.";
-      } else {
-        sceneTitle.textContent = "Chapter 3: Enter NovaHub";
-        sceneSub.textContent = "Claim your 1-Day VIP Trial right after the trailer!";
+      if (!playingVideo) {
+        if (elapsed < 3400) {
+          sceneTitle.textContent = "Chapter 1: Frozen Bermuda";
+          sceneSub.textContent = "Free Fire Winterland storm incoming — gear up!";
+        } else if (elapsed < 6800) {
+          sceneTitle.textContent = "Chapter 2: Frost Strike Mods";
+          sceneSub.textContent = "Unlock CapCut, TikTok, GTA 5, VPNs & FF Mods in one hub.";
+        } else {
+          sceneTitle.textContent = "Chapter 3: Enter NovaHub";
+          sceneSub.textContent = "Claim your 1-Day VIP Trial right after the trailer!";
+        }
       }
 
       if (elapsed >= totalMs) {
         clearInterval(tInterval);
         cancelAnimationFrame(animFrame);
+        if (video) {
+          video.pause();
+        }
         overlay.classList.add("hidden");
         startDoomsdayTrialCountdown();
       }

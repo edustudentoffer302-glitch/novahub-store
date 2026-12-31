@@ -992,12 +992,41 @@ body {
   z-index: 0;
 }
 
+.trailer-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  background: #000;
+}
+
 .trailer-content {
   position: relative;
   z-index: 2;
   text-align: center;
   padding: 36px 28px;
   max-width: 560px;
+}
+
+.trailer-content.video-playing {
+  align-self: flex-end;
+  width: 100%;
+  max-width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(to top, rgba(3, 7, 18, 0.92), transparent);
+}
+
+.trailer-content.video-playing .hero-tag,
+.trailer-content.video-playing h2,
+.trailer-content.video-playing p {
+  display: none;
+}
+
+.trailer-content.video-playing .trailer-countdown {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
 }
 
 .trailer-content h2 {
