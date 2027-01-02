@@ -1,5 +1,6 @@
 // =========================================================
-// NovaHub Winterland — Complete Storefront Logic
+// NovaHub Winterland — Complete Multi-Theme, Multi-Language,
+// Worldwide Payment, Claim Account & Tutorial Store
 // =========================================================
 
 const SECURITY_CONFIG = {
@@ -7,12 +8,43 @@ const SECURITY_CONFIG = {
   turnstileSiteKey: "1x00000000000000000000AA"
 };
 
-const WHATSAPP_NUMBER = "+44 7700 174593";
+const PAYMENT_CONFIG = {
+  // Connect your real worldwide merchant accounts here:
+  googleMerchantId: "YOUR_GOOGLE_MERCHANT_ID",
+  googleMerchantName: "NovaHub Store",
+  paypalClientId: "YOUR_PAYPAL_CLIENT_ID",
+  stripePaymentLink: "https://buy.stripe.com/YOUR_REAL_PAYMENT_LINK"
+};
+
+const WHATSAPP_URL = "https://wa.me/447700174593";
+const TUTORIAL_YOUTUBE_URL = "https://youtu.be/niY3_3lsLWk?si=ymxuGTvamKlqepYs";
+const VALID_PROMO_KEYS = ["FPS120-PRO-2027", "CAPCUT-120FPS"];
 
 // =========================================================
-// 1. Magical Winterland 3D Falling Snow Canvas
+// 1. Winterland All-Color Themes & 3D Falling Snow Canvas
 // =========================================================
+const THEME_SNOW_COLORS = {
+  ice: ["#ffffff", "#e0f2fe", "#bae6fd", "#7dd3fc"],
+  aurora: ["#ffffff", "#d1fae5", "#6ee7b7", "#5eead4"],
+  crimson: ["#ffffff", "#ffe4e6", "#fda4af", "#fecdd3"],
+  amethyst: ["#ffffff", "#f3e8ff", "#d8b4fe", "#f5d0fe"],
+  gold: ["#ffffff", "#fef3c7", "#fde68a", "#fcd34d"],
+  rainbow: ["#ffffff", "#bae6fd", "#fda4af", "#fde68a", "#a7f3d0", "#d8b4fe"]
+};
+
+let activeTheme = localStorage.getItem("novahub_theme") || "ice";
 let snowBurstMultiplier = 1;
+
+function applyWinterTheme(theme) {
+  if (!THEME_SNOW_COLORS[theme]) theme = "ice";
+  activeTheme = theme;
+  document.body.setAttribute("data-theme", theme);
+  localStorage.setItem("novahub_theme", theme);
+  document.querySelectorAll(".theme-opt").forEach((b) => {
+    b.classList.toggle("active", b.dataset.theme === theme);
+  });
+}
+applyWinterTheme(activeTheme);
 
 (function initWinterSnow3D() {
   const canvas = document.getElementById("bg-3d-canvas");
@@ -20,7 +52,6 @@ let snowBurstMultiplier = 1;
   let width, height;
   const flakes = [];
   const FLAKE_COUNT = 160;
-  const tintPalette = ["#ffffff", "#e0f2fe", "#bae6fd", "#f5d0fe", "#fde68a"];
   let mouseX = 0;
 
   function resize() {
@@ -41,12 +72,13 @@ let snowBurstMultiplier = 1;
       z: Math.random() * 3 + 0.5,
       r: Math.random() * 3.2 + 1.1,
       drift: Math.random() * Math.PI * 2,
-      color: tintPalette[i % tintPalette.length]
+      idx: i
     });
   }
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
+    const palette = THEME_SNOW_COLORS[activeTheme] || THEME_SNOW_COLORS.ice;
 
     for (const f of flakes) {
       f.drift += 0.018;
@@ -62,10 +94,10 @@ let snowBurstMultiplier = 1;
 
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r * (f.z * 0.45), 0, Math.PI * 2);
-      ctx.fillStyle = f.color;
+      ctx.fillStyle = palette[f.idx % palette.length];
       ctx.globalAlpha = Math.min(0.95, 0.35 + f.z * 0.22);
       ctx.shadowBlur = f.z > 2 ? 8 : 0;
-      ctx.shadowColor = "#bae6fd";
+      ctx.shadowColor = palette[1];
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -99,29 +131,45 @@ function playWinterChime() {
   } catch (e) {}
 }
 
-function playFadeEndChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(880, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.45);
-    gain.gain.setValueAtTime(0.15, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.52);
-  } catch (e) {}
-}
-
 // =========================================================
-// 3. Store Catalog, 5 Shop-Pro Keys & Plans (All USD $)
+// 3. Available Store Catalog Only (Unavailable Items Removed)
 // =========================================================
 const CATALOG = [
-  // Page 1: Apps & Courses Combined
+  // Page 1: Apps, Accounts & Courses
+  {
+    id: "capcut-pro-account",
+    image: "images/capcut-pro-account.jpg",
+    page: "apps-courses",
+    category: "Pro Account",
+    stockBadge: "One Account Available",
+    title: "CapCut Pro (30-Day Account)",
+    meta: "One Account Available • Android, iPhone, Mac & PC",
+    price: 0.20,
+    unit: "/ 30 days",
+    isAccountProduct: true,
+    accountEmail: "capcutpro433@lp.edu.mail",
+    accountPass: "@XYZ12345@",
+    status: "live",
+    gradient: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
+    description: "One dedicated 30-day CapCut Pro monthly account. Claim your Email & Password instantly after payment confirmation.",
+    features: ["One Account Available (30 Days)", "Works on Android, iPhone, MacBook & Windows", "Instant Email & Password Claim After Payment"]
+  },
+  {
+    id: "capcut-smooth-reverse",
+    image: "images/smooth-reverse.jpg",
+    page: "apps-courses",
+    category: "Video Course",
+    stockBadge: "120 FPS Tutorial",
+    title: "CapCut Smooth Reverse FPS 120 Tutorial",
+    meta: "HD Video Course • PC & Mobile Guide",
+    price: 1.30,
+    unit: "lifetime",
+    tutorialUrl: TUTORIAL_YOUTUBE_URL,
+    status: "live",
+    gradient: "linear-gradient(135deg, #f97316 0%, #ec4899 100%)",
+    description: "Step-by-step 120 FPS Smooth Reverse editing tutorial. Unlock via payment or enter a valid Promo Key.",
+    features: ["Smooth 120 FPS Reverse Masterclass", "Instant YouTube Tutorial Link After Payment", "Supports Promo Key Instant Unlock"]
+  },
   {
     id: "capcut-mod-apk",
     image: "images/capcut.png",
@@ -203,34 +251,6 @@ const CATALOG = [
     features: ["FREE with Pro Key / 1-Day Trial", "4-Second Verified Safe Redirect", "Who Viewed My Profile & Call Recording"]
   },
   {
-    id: "capcut-pro",
-    image: "images/capcut.png",
-    page: "apps-courses",
-    category: "Apps & AI",
-    title: "CapCut Pro (Monthly)",
-    meta: "v13.4 • 185 MB • Monthly Plan",
-    price: 0.20,
-    unit: "/ month",
-    status: "live",
-    gradient: "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
-    description: "Official monthly CapCut Pro access with AI effects, auto-captions, and cloud templates.",
-    features: ["No Watermark 4K 60fps Export", "All Pro Transitions & AI Filters", "10% OFF for Pro Members"]
-  },
-  {
-    id: "chatgpt-plus",
-    image: "images/chatgpt.png",
-    page: "apps-courses",
-    category: "AI Plan",
-    title: "ChatGPT Plus Plan",
-    meta: "GPT-5 / Voice / Image Gen",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
-    description: "Shared & private monthly ChatGPT Plus subscription with priority access.",
-    features: ["Faster responses & priority access", "Advanced data & image tools", "Coming Soon"]
-  },
-  {
     id: "course-web",
     image: "images/courses.jpg",
     page: "apps-courses",
@@ -288,34 +308,6 @@ const CATALOG = [
     description: "Unlock smooth 90/120 FPS, clear background RAM, and stabilize ping in heavy games.",
     features: ["One-Tap RAM & CPU Boost", "Ping Stabilizer Mode", "10% OFF for Pro Members"]
   },
-  {
-    id: "ping-master-ultra",
-    image: "images/booster.png",
-    page: "boosters",
-    category: "Game Booster",
-    title: "Ping Master Ultra",
-    meta: "DNS & Route Optimizer",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #eab308 0%, #d97706 100%)",
-    description: "Lower latency and eliminate packet loss on mobile data & Wi-Fi.",
-    features: ["Smart Gaming DNS", "Packet Loss Reduction", "Coming Soon"]
-  },
-  {
-    id: "gfx-extreme",
-    image: "images/booster.png",
-    page: "boosters",
-    category: "Game Booster",
-    title: "GFX Extreme 120FPS",
-    meta: "Android 11–15 Ready",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #f43f5e 0%, #be123c 100%)",
-    description: "Custom resolution, shadow control, and ultra-smooth frame rate unlocker.",
-    features: ["Custom Graphics Profiles", "Anti-Heating Mode", "Coming Soon"]
-  },
 
   // Page 3: Premium VPNs
   {
@@ -364,20 +356,6 @@ const CATALOG = [
     description: "Fast, encrypted browsing and streaming with 10-month premium access.",
     features: ["10 Months Full Access", "Ultra-Fast Streaming Servers", "10% OFF for Pro Members"]
   },
-  {
-    id: "express-vpn",
-    image: "images/expressvpn.png",
-    page: "vpns",
-    category: "Premium VPN",
-    title: "ExpressVPN Premium",
-    meta: "105 Countries • Ultra Fast",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
-    description: "Lightning-fast global servers for gaming, streaming, and privacy.",
-    features: ["Lightway Protocol", "Multi-Device Support", "Coming Soon"]
-  },
 
   // Page 4: Free Fire Mods
   {
@@ -407,20 +385,6 @@ const CATALOG = [
     gradient: "linear-gradient(135deg, #e11d48 0%, #f59e0b 100%)",
     description: "1-day P2077king premium key optimized for smooth low-end & mid-range devices.",
     features: ["24-Hour Premium Key", "Low-RAM Friendly", "10% OFF for Pro Members"]
-  },
-  {
-    id: "viperx-mod",
-    image: "images/freefire.png",
-    page: "mods",
-    category: "Free Fire Mod",
-    title: "ViperX Panel Pro",
-    meta: "Weekly & Monthly Keys",
-    price: null,
-    unit: "",
-    status: "soon",
-    gradient: "linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)",
-    description: "Upcoming weekly and monthly editions with cloud updates.",
-    features: ["Cloud Auto-Update", "Weekly / Monthly Plans", "Coming Soon"]
   }
 ];
 
@@ -487,12 +451,12 @@ const VALID_PRO_KEYS = {
 const STORE_PAGES = ["apps-courses", "boosters", "vpns", "mods"];
 
 const PAGE_INFO = {
-  "apps-courses": { title: "Apps, Games & Online Courses", subtitle: "Page 1 — Mod Apps, GTA 5 Mobile, ChatGPT Plus, and Courses (USD $)" },
+  "apps-courses": { title: "Apps, Accounts & Courses", subtitle: "Page 1 — CapCut Pro 30-Day Account, 120 FPS Tutorial, Mod Apps & Courses (USD $)" },
   boosters: { title: "Game Boosters", subtitle: "Page 2 — Boost FPS, reduce ping, and eliminate lag" },
-  vpns: { title: "Premium VPNs", subtitle: "Page 3 — Speedy Quark VPN, Proton VPN, NordVPN & more in USD ($)" },
+  vpns: { title: "Premium VPNs", subtitle: "Page 3 — Speedy Quark VPN, Proton VPN, and NordVPN in USD ($)" },
   mods: { title: "Free Fire Mods", subtitle: "Page 4 — 1-Day keys and pro mod panels" },
   plans: { title: "Premium Plans & Pro Keys", subtitle: "Activate a Shop-Pro Key or upgrade to Legend" },
-  profile: { title: "My Profile & Level", subtitle: "Golden Daily Level, Pro status, and download history" }
+  profile: { title: "My Profile & Level", subtitle: "Golden Daily Level, Pro status, claimed items, and download history" }
 };
 
 // =========================================================
@@ -501,7 +465,7 @@ const PAGE_INFO = {
 let currentPage = "apps-courses";
 let searchQuery = "";
 let authMode = "email";
-let paymentPopupMethod = "PayPal";
+let paymentPopupMethod = "Google Play";
 let generatedOtp = null;
 let turnstileToken = null;
 let downloadTimerId = null;
@@ -524,6 +488,7 @@ const profileView = document.getElementById("profile-view");
 const downloadPage = document.getElementById("download-page");
 const heroBanner = document.getElementById("hero-banner");
 const adBanner = document.getElementById("ad-banner");
+const promoKeyBar = document.getElementById("promo-key-bar");
 const controlsBar = document.getElementById("controls-bar");
 const searchWrap = document.getElementById("search-wrap");
 const pageTitle = document.getElementById("page-title");
@@ -557,7 +522,6 @@ function saveUsersDB() {
   localStorage.setItem("novahub_users", JSON.stringify(usersDB));
 }
 
-// Check if user currently has Pro (either purchased Pro Key/Plan or active 1-Day Login Trial)
 function isUserPro() {
   const user = getCurrentUser();
   if (!user) return false;
@@ -571,7 +535,6 @@ function hasPurchasedPro() {
   return !!(user && user.purchasedPro);
 }
 
-// Daily Golden Level: Day 1 = Lv.1, Day 2 = Lv.2, Day 3 = Lv.3, etc.
 function getUserLevel(user) {
   if (!user) return 1;
   const startTs = user.joinedAt || Date.now();
@@ -634,12 +597,59 @@ function addUserHistory(entry) {
 }
 
 // =========================================================
-// 5. Free Fire Winterland 10s Trailer + 7s Golden Doomsday Trial
+// 5. Winterland Theme Picker Events
+// =========================================================
+const themeToggleBtn = document.getElementById("theme-toggle-btn");
+const themeDropdown = document.getElementById("theme-dropdown");
+
+themeToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  themeDropdown.classList.toggle("hidden");
+});
+
+themeDropdown.addEventListener("click", (e) => {
+  const btn = e.target.closest(".theme-opt");
+  if (!btn) return;
+  applyWinterTheme(btn.dataset.theme);
+  themeDropdown.classList.add("hidden");
+  showToast(`Winterland theme switched to ${btn.textContent.trim()}`);
+});
+
+document.addEventListener("click", () => {
+  themeDropdown.classList.add("hidden");
+});
+
+// =========================================================
+// 6. Tutorial Promo Key Handler
+// =========================================================
+document.getElementById("promo-key-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("promo-key-input").value.trim().toUpperCase();
+  const errorBox = document.getElementById("promo-error-box");
+
+  if (VALID_PROMO_KEYS.includes(input)) {
+    errorBox.classList.add("hidden");
+    showToast("Promo Key Verified! Redirecting to CapCut 120 FPS Tutorial...");
+    addUserHistory({
+      title: "CapCut Smooth Reverse FPS 120 Tutorial",
+      type: "Promo Key Unlocked",
+      detail: `Key: ${input}`
+    });
+    setTimeout(() => {
+      window.open(TUTORIAL_YOUTUBE_URL, "_blank", "noopener,noreferrer");
+    }, 600);
+  } else {
+    errorBox.classList.remove("hidden");
+    showToast("Invalid Promo Key! Contact WhatsApp for a valid key.");
+  }
+});
+
+// =========================================================
+// 7. Trailer Intro + Skip Button + 7s Doomsday Trial
 // =========================================================
 function initTrailerExperience() {
   const overlay = document.getElementById("winter-trailer-overlay");
 
-  // Skip trailer if user already has Pro
   if (isUserPro()) {
     overlay.classList.add("hidden");
     return;
@@ -651,6 +661,7 @@ function initTrailerExperience() {
   const video = document.getElementById("trailer-video");
   const contentEl = document.getElementById("trailer-content");
   const playBtn = document.getElementById("play-trailer-btn");
+  const skipBtn = document.getElementById("skip-trailer-btn");
   const timerWrap = document.getElementById("trailer-timer-wrap");
   const countdownEl = document.getElementById("trailer-countdown");
   const progressEl = document.getElementById("trailer-progress-fill");
@@ -658,6 +669,7 @@ function initTrailerExperience() {
   const sceneSub = document.getElementById("trailer-scene-sub");
 
   let videoLoadFailed = false;
+  let canvasInterval = null;
   if (video) {
     video.addEventListener("error", () => {
       videoLoadFailed = true;
@@ -697,11 +709,14 @@ function initTrailerExperience() {
   renderTrailerCanvas(false);
 
   function finishTrailer() {
+    if (canvasInterval) clearInterval(canvasInterval);
     cancelAnimationFrame(animFrame);
     if (video) video.pause();
     overlay.classList.add("hidden");
     startDoomsdayTrialCountdown();
   }
+
+  skipBtn.addEventListener("click", finishTrailer);
 
   function startCanvasFallback() {
     playWinterChime();
@@ -713,7 +728,7 @@ function initTrailerExperience() {
 
     const totalMs = 10000;
     const start = Date.now();
-    const tInterval = setInterval(() => {
+    canvasInterval = setInterval(() => {
       const elapsed = Date.now() - start;
       const pct = Math.min(100, (elapsed / totalMs) * 100);
       const secLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
@@ -725,14 +740,13 @@ function initTrailerExperience() {
         sceneSub.textContent = "Free Fire Winterland storm incoming — gear up!";
       } else if (elapsed < 6800) {
         sceneTitle.textContent = "Chapter 2: Frost Strike Mods";
-        sceneSub.textContent = "Unlock CapCut, TikTok, GTA 5, VPNs & FF Mods in one hub.";
+        sceneSub.textContent = "Unlock CapCut Pro, 120 FPS Tutorial, VPNs & FF Mods.";
       } else {
         sceneTitle.textContent = "Chapter 3: Enter NovaHub";
         sceneSub.textContent = "Claim your 1-Day VIP Trial right after the trailer!";
       }
 
       if (elapsed >= totalMs) {
-        clearInterval(tInterval);
         finishTrailer();
       }
     }, 80);
@@ -829,7 +843,7 @@ document.getElementById("claim-trial-btn").addEventListener("click", () => {
 });
 
 // =========================================================
-// 6. Pro Key Activation + Winterland Celebration + Audio
+// 8. Pro Key Activation + Winterland Celebration
 // =========================================================
 function triggerWinterlandCelebration() {
   playWinterChime();
@@ -885,7 +899,7 @@ window.activateProKey = function (rawInput) {
 };
 
 // =========================================================
-// 7. Cloudflare Turnstile
+// 9. Cloudflare Turnstile
 // =========================================================
 function renderTurnstileWidget() {
   const container = document.getElementById("cf-turnstile-container");
@@ -919,7 +933,7 @@ function renderTurnstileWidget() {
 window.retryTurnstile = renderTurnstileWidget;
 
 // =========================================================
-// 8. Page Switching & Next/Prev Navigation
+// 10. Page Switching & Next/Prev Navigation
 // =========================================================
 window.switchPage = function (page) {
   if (downloadTimerId) {
@@ -933,6 +947,7 @@ window.switchPage = function (page) {
   });
 
   heroBanner.style.display = page === "apps-courses" ? "grid" : "none";
+  promoKeyBar.style.display = page === "apps-courses" ? "flex" : "none";
   searchWrap.style.display = STORE_PAGES.includes(page) ? "flex" : "none";
   controlsBar.style.display = "flex";
 
@@ -979,7 +994,7 @@ window.goPrevPage = function () {
 };
 
 // =========================================================
-// 9. Catalog, 4-Second Download Redirect & Plans/Profile
+// 11. Catalog, 4s Download Redirect & Plans/Profile
 // =========================================================
 function renderCatalog() {
   const q = searchQuery.trim().toLowerCase();
@@ -1002,24 +1017,19 @@ function renderCatalog() {
 
   catalogGrid.innerHTML = items
     .map((item) => {
-      const isSoon = item.status === "soon";
       const inCart = cart.some((c) => c.id === item.id);
       const isProFree = !!(item.proFree && pro);
       const effectivePrice = getEffectivePrice(item);
 
-      let statusBadge = `<span class="status-badge status-live">Available</span>`;
-      if (isSoon) {
-        statusBadge = `<span class="status-badge status-soon">Coming Soon</span>`;
-      } else if (isProFree) {
+      let statusBadge = `<span class="status-badge status-live">${item.stockBadge || "Available"}</span>`;
+      if (isProFree) {
         statusBadge = `<span class="status-badge status-pro-free">FREE (PRO)</span>`;
-      } else if (pro) {
+      } else if (pro && !item.isAccountProduct) {
         statusBadge = `<span class="status-badge status-discount">-10% PRO</span>`;
       }
 
       let priceHtml = "";
-      if (isSoon) {
-        priceHtml = `<span style="font-size:0.95rem;color:var(--amber);">Coming Soon</span>`;
-      } else if (isProFree) {
+      if (isProFree) {
         priceHtml = `<span class="price-old">$${item.price.toFixed(2)}</span><span class="price-free">FREE</span>`;
       } else if (pro) {
         priceHtml = `<span class="price-old">$${item.price.toFixed(2)}</span>$${effectivePrice.toFixed(2)} <span class="discount-pill">10% OFF</span>`;
@@ -1028,9 +1038,7 @@ function renderCatalog() {
       }
 
       let actionBtn = "";
-      if (isSoon) {
-        actionBtn = `<button type="button" class="btn btn-glass btn-sm" onclick="notifySoon('${item.title}')">Notify Me</button>`;
-      } else if (isProFree && item.redirectUrl) {
+      if (isProFree && item.redirectUrl) {
         actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="startDownloadRedirect('${item.id}')">Free Download</button>`;
       } else {
         actionBtn = `<button type="button" class="btn btn-glow btn-sm" onclick="addToCart('${item.id}')">${inCart ? "In Cart" : "Buy Now"}</button>`;
@@ -1079,6 +1087,7 @@ window.startDownloadRedirect = function (id) {
   }
 
   heroBanner.style.display = "none";
+  promoKeyBar.style.display = "none";
   controlsBar.style.display = "none";
   catalogGrid.classList.add("hidden");
   paginationBar.classList.add("hidden");
@@ -1127,7 +1136,6 @@ window.cancelDownloadRedirect = function () {
   switchPage("apps-courses");
 };
 
-// When Pro Key or Plan is bought, remove all other plans & key system, leaving ONLY Legend!
 function renderPlans() {
   const user = getCurrentUser();
   const boughtPro = hasPurchasedPro();
@@ -1245,7 +1253,7 @@ function renderProfile() {
     </div>
 
     <div class="profile-history-card">
-      <h3>Usage &amp; Download History</h3>
+      <h3>Usage, Claimed Accounts &amp; Download History</h3>
       <div class="history-list">
         ${
           user.history.length
@@ -1265,7 +1273,7 @@ function renderProfile() {
                 `
                 )
                 .join("")
-            : `<p style="color:var(--text-muted);">No downloads or keys recorded yet.</p>`
+            : `<p style="color:var(--text-muted);">No downloads or orders recorded yet.</p>`
         }
       </div>
     </div>
@@ -1288,14 +1296,9 @@ document.getElementById("redeem-key-form").addEventListener("submit", (e) => {
   }
 });
 
-window.notifySoon = function (title) {
-  showToast(`We will notify you when ${title} launches!`);
-};
-
 window.openDetails = function (id) {
   const item = CATALOG.find((x) => x.id === id);
   if (!item) return;
-  const isSoon = item.status === "soon";
   const pro = isUserPro();
   const isProFree = !!(item.proFree && pro);
   const priceVal = getEffectivePrice(item);
@@ -1310,12 +1313,10 @@ window.openDetails = function (id) {
     </ul>
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <strong style="font-family:var(--font-display);font-size:1.35rem;">
-        ${isSoon ? "Coming Soon" : isProFree ? "FREE (Pro Unlocked)" : `$${priceVal.toFixed(2)} ${item.unit}`}
+        ${isProFree ? "FREE (Pro Unlocked)" : `$${priceVal.toFixed(2)} ${item.unit}`}
       </strong>
       ${
-        isSoon
-          ? `<button type="button" class="btn btn-glass" onclick="notifySoon('${item.title}');closeDetails();">Notify Me</button>`
-          : isProFree && item.redirectUrl
+        isProFree && item.redirectUrl
           ? `<button type="button" class="btn btn-glow" onclick="closeDetails();startDownloadRedirect('${item.id}');">Free Download</button>`
           : `<button type="button" class="btn btn-glow" onclick="addToCart('${item.id}');closeDetails();">Add to Cart ($${priceVal.toFixed(2)})</button>`
       }
@@ -1329,7 +1330,7 @@ window.closeDetails = function () {
 };
 
 // =========================================================
-// 10. Auth Modal (Grants 1-Day Premium Trial on Login)
+// 12. Auth Modal (Grants 1-Day Premium Trial on Login)
 // =========================================================
 window.openAuthModal = function () {
   authModal.classList.add("open");
@@ -1426,7 +1427,7 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
       joinedAt: Date.now(),
       purchasedPro: false,
       isPro: true,
-      trialExpiresAt: Date.now() + 86400000, // 1-Day Premium Plan Active on Login!
+      trialExpiresAt: Date.now() + 86400000,
       premiumPlan: "1-Day Free Trial",
       redeemedKeys: [],
       downloads: 0,
@@ -1440,7 +1441,6 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
       ]
     };
   } else {
-    // Ensure existing non-purchased users also get a fresh 1-day trial if never claimed
     if (!usersDB[userId].purchasedPro && !usersDB[userId].trialExpiresAt) {
       usersDB[userId].trialExpiresAt = Date.now() + 86400000;
       usersDB[userId].isPro = true;
@@ -1463,7 +1463,7 @@ document.getElementById("auth-form").addEventListener("submit", (e) => {
 });
 
 // =========================================================
-// 11. Cart & PayPal / Credit Card Payment UI Popup
+// 13. Cart, Google Play/Pay, PayPal, Card & Claim Account
 // =========================================================
 function saveCart() {
   localStorage.setItem("novahub_cart", JSON.stringify(cart));
@@ -1506,7 +1506,7 @@ function updateCartUI() {
 
 window.addToCart = function (id) {
   const item = CATALOG.find((x) => x.id === id);
-  if (!item || item.status === "soon") return;
+  if (!item) return;
   if (cart.some((c) => c.id === id)) {
     cartBackdrop.classList.add("open");
     return;
@@ -1522,7 +1522,7 @@ window.buyPlan = function (planId) {
   const plan = PREMIUM_PLANS.find((p) => p.id === planId);
   if (!plan) return;
   if (!cart.some((c) => c.id === plan.id)) {
-    cart.push({ id: plan.id, title: `${plan.title} Plan`, price: plan.price, unit: plan.unit, isPlan: true });
+    cart.push({ id: plan.id, title: `${plan.title} Plan`, price: plan.price, unit: plan.unit, isPlan: true, planTitle: plan.title });
     saveCart();
     updateCartUI();
   }
@@ -1539,9 +1539,142 @@ window.removeFromCart = function (id) {
 function openPaymentPopup() {
   cartBackdrop.classList.remove("open");
   document.getElementById("popup-total").textContent = `$${getCartTotal().toFixed(2)}`;
-  document.getElementById("payment-whatsapp-notice").classList.add("hidden");
+  document.getElementById("payment-confirmed-panel").classList.add("hidden");
   document.getElementById("popup-payment-form").classList.remove("hidden");
   paymentPopup.classList.add("open");
+  initRealPaymentButtonsIfConfigured();
+}
+
+function initRealPaymentButtonsIfConfigured() {
+  // Mount Google Pay button if merchant ID configured
+  const gpayMount = document.getElementById("gpay-button-mount");
+  gpayMount.innerHTML = "";
+  if (
+    window.google &&
+    google.payments &&
+    google.payments.api &&
+    PAYMENT_CONFIG.googleMerchantId !== "YOUR_GOOGLE_MERCHANT_ID"
+  ) {
+    try {
+      const client = new google.payments.api.PaymentsClient({ environment: "PRODUCTION" });
+      const btn = client.createButton({
+        onClick: () => {
+          const total = getCartTotal().toFixed(2);
+          const req = {
+            apiVersion: 2,
+            apiVersionMinor: 0,
+            allowedPaymentMethods: [{
+              type: "CARD",
+              parameters: { allowedAuthMethods: ["PAN_ONLY", "CRYPTOGRAM_3DS"], allowedCardNetworks: ["MASTERCARD", "VISA"] },
+              tokenizationSpecification: {
+                type: "PAYMENT_GATEWAY",
+                parameters: { gateway: "stripe", "stripe:version": "2018-10-31", "stripe:publishableKey": "pk_live_YOUR_KEY" }
+              }
+            }],
+            merchantInfo: { merchantId: PAYMENT_CONFIG.googleMerchantId, merchantName: PAYMENT_CONFIG.googleMerchantName },
+            transactionInfo: { totalPriceStatus: "FINAL", totalPrice: total, currencyCode: "USD" }
+          };
+          client.loadPaymentData(req).then(() => handlePaymentConfirmed("Google Pay")).catch(() => {});
+        }
+      });
+      gpayMount.appendChild(btn);
+    } catch (e) {}
+  }
+}
+
+window.revealAccountClaim = function (btnEl, boxId) {
+  const box = document.getElementById(boxId);
+  if (box) box.classList.remove("hidden");
+  if (btnEl) btnEl.textContent = "Account Claimed ✓";
+  showToast("CapCut Pro Account Email & Password unlocked!");
+};
+
+window.copyCredText = function (text) {
+  navigator.clipboard?.writeText(text).then(() => showToast(`Copied: ${text}`)).catch(() => {});
+};
+
+function handlePaymentConfirmed(methodLabel) {
+  const country = document.getElementById("billing-country").value;
+  const purchasedItems = [...cart];
+  const rewardsContainer = document.getElementById("confirmed-rewards-list");
+  const user = getCurrentUser();
+
+  rewardsContainer.innerHTML = purchasedItems
+    .map((cartItem, idx) => {
+      const fullItem = CATALOG.find((c) => c.id === cartItem.id);
+
+      if (fullItem && fullItem.isAccountProduct) {
+        return `
+          <div class="reward-claim-card">
+            <h4>${fullItem.title}</h4>
+            <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:10px;">Click below to claim your 30-day account credentials:</p>
+            <button type="button" class="btn btn-glow btn-sm" onclick="revealAccountClaim(this, 'claim-box-${idx}')">Claim Account</button>
+            <div class="cred-box hidden" id="claim-box-${idx}">
+              <div><strong>Email:</strong> <code>${fullItem.accountEmail}</code> <button type="button" class="btn btn-glass btn-sm" style="padding:2px 8px;font-size:0.72rem;" onclick="copyCredText('${fullItem.accountEmail}')">Copy</button></div>
+              <div style="margin-top:4px;"><strong>Password:</strong> <code>${fullItem.accountPass}</code> <button type="button" class="btn btn-glass btn-sm" style="padding:2px 8px;font-size:0.72rem;" onclick="copyCredText('${fullItem.accountPass}')">Copy</button></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (fullItem && fullItem.tutorialUrl) {
+        return `
+          <div class="reward-claim-card">
+            <h4>${fullItem.title}</h4>
+            <p style="font-size:0.84rem;color:var(--text-soft);margin-bottom:10px;">Your tutorial link is unlocked:</p>
+            <a href="${fullItem.tutorialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glow btn-sm">Watch Tutorial Now &rarr;</a>
+          </div>
+        `;
+      }
+
+      if (fullItem && fullItem.redirectUrl) {
+        return `
+          <div class="reward-claim-card">
+            <h4>${fullItem.title}</h4>
+            <button type="button" class="btn btn-glow btn-sm" onclick="paymentPopup.classList.remove('open');startDownloadRedirect('${fullItem.id}');">Download Now (4s)</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="reward-claim-card">
+          <h4>${cartItem.title}</h4>
+          <p style="font-size:0.84rem;color:#34d399;">Activated via ${methodLabel} (${country}).</p>
+        </div>
+      `;
+    })
+    .join("");
+
+  if (user) {
+    purchasedItems.forEach((p) => {
+      if (p.isPlan) {
+        user.purchasedPro = true;
+        user.isPro = true;
+        user.premiumPlan = p.planTitle || p.title;
+      }
+      addUserHistory({
+        title: p.title,
+        type: `${methodLabel} (${country})`,
+        detail: "Payment Confirmed",
+        amount: p.price
+      });
+    });
+    saveUsersDB();
+    updateUIForUserState();
+  }
+
+  cart = [];
+  saveCart();
+  updateCartUI();
+  renderCatalog();
+  if (currentPage === "plans") renderPlans();
+  if (currentPage === "profile") renderProfile();
+
+  document.getElementById("popup-payment-form").classList.add("hidden");
+  document.getElementById("payment-confirmed-panel").classList.remove("hidden");
+  document.getElementById("floating-vip-chat-btn").classList.remove("hidden");
+  playWinterChime();
+  showToast("Payment confirmed! Claim your account or chat on WhatsApp.");
 }
 
 document.getElementById("open-payment-popup-btn").addEventListener("click", openPaymentPopup);
@@ -1556,6 +1689,7 @@ document.getElementById("popup-payment-tabs").addEventListener("click", (e) => {
   document.querySelectorAll(".pay-popup-tab").forEach((t) => t.classList.remove("active"));
   btn.classList.add("active");
   paymentPopupMethod = btn.dataset.method;
+  document.getElementById("gpay-step-fields").classList.toggle("hidden", paymentPopupMethod !== "Google Play");
   document.getElementById("paypal-step-fields").classList.toggle("hidden", paymentPopupMethod !== "PayPal");
   document.getElementById("card-step-fields").classList.toggle("hidden", paymentPopupMethod !== "Credit Card");
 });
@@ -1563,14 +1697,24 @@ document.getElementById("popup-payment-tabs").addEventListener("click", (e) => {
 document.getElementById("popup-payment-form").addEventListener("submit", (e) => {
   e.preventDefault();
 
-  if (paymentPopupMethod === "PayPal") {
+  if (paymentPopupMethod === "Google Play") {
+    const gEmail = document.getElementById("gpay-email").value.trim();
+    const gRef = document.getElementById("gpay-ref").value.trim();
+    if (!gEmail || !gEmail.includes("@") || !gRef) {
+      showToast("Enter your Google Play email and Order / Reference ID.");
+      return;
+    }
+  } else if (paymentPopupMethod === "PayPal") {
     const email = document.getElementById("paypal-email").value.trim();
     const name = document.getElementById("paypal-note").value.trim();
     if (!email || !email.includes("@") || !name) {
-      showToast("Please complete your PayPal email and billing name.");
+      showToast("Please enter your PayPal email and billing name.");
       return;
     }
   } else {
+    if (!PAYMENT_CONFIG.stripePaymentLink.includes("YOUR_REAL_PAYMENT_LINK")) {
+      window.open(PAYMENT_CONFIG.stripePaymentLink, "_blank", "noopener,noreferrer");
+    }
     const holder = document.getElementById("card-holder").value.trim();
     const num = document.getElementById("card-number").value.replace(/\s/g, "");
     const exp = document.getElementById("card-expiry").value.trim();
@@ -1581,19 +1725,11 @@ document.getElementById("popup-payment-form").addEventListener("submit", (e) => 
     }
   }
 
-  document.getElementById("popup-payment-form").classList.add("hidden");
-  document.getElementById("payment-whatsapp-notice").classList.remove("hidden");
-
-  const greenOverlay = document.getElementById("green-icon-overlay");
-  greenOverlay.classList.remove("hidden");
-  setTimeout(() => {
-    playFadeEndChime();
-    greenOverlay.classList.add("hidden");
-  }, 3000);
+  handlePaymentConfirmed(paymentPopupMethod);
 });
 
 // =========================================================
-// 12. Global Listeners & Init
+// 14. Global Listeners & Init
 // =========================================================
 document.querySelectorAll(".nav-tab, .brand").forEach((btn) => {
   btn.addEventListener("click", (e) => {
